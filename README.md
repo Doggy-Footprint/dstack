@@ -1,3 +1,42 @@
+# dstack
+
+[poteto](https://x.com/poteto)(Lauren Tan)의 [pstack](https://github.com/cursor/plugins/tree/main/pstack)을 Doggy-Footprint가 자기 방식으로 고쳐 쓰는 Claude Code 플러그인이다. pstack은 MIT 라이선스이고, 저작권 표시는 [LICENSE](./LICENSE)에 그대로 있다.
+
+## pstack과 다른 점
+
+- **플러그인 이름이 `dstack`이다.** Claude Code는 플러그인 이름을 접두사로 붙이므로 명령은 `/dstack:poteto-mode`, 서브에이전트는 `dstack:poteto-agent`다.
+- **[`/instruct`](./skills/instruct/SKILL.md) 스킬이 있다.** 스킬과 도구에서 에이전트가 읽는 지시문을 쓰고 고치는 방법이다.
+  - 스킬 본문은 절차가 아니라 의도를 쓴다. 왜 만들었고, 실행에서 무엇을 원하며, 잘 됐을 때 무엇을 기대하는지다.
+  - 도구 설명은 호출해서 확인한 사실만 쓴다.
+  - 초안은 작은 시험 실행을 여러 가지로 돌려 보고, 실행 과정이 의도에서 처음 벗어난 지점을 찾아 그 지점을 고친다.
+  - 마지막에 이전 버전과 A/B 테스트를 하고, 이겼을 때만 변경을 남긴다.
+- **스킬 작성 플레이북이 `/instruct`를 따른다.** pstack의 [authoring a skill](./skills/poteto-mode/playbooks/authoring-a-skill.md) 플레이북은 Cursor 내장 `create-skill`을 불렀고 "이유는 생략하고 할 일만 말하라"고 했다. dstack에서는 그 문장을 빼고 `/instruct`로 보낸다.
+
+그대로 둔 이름도 있다. `poteto-mode`, `setup-pstack` 같은 스킬 이름과 모델 설정 파일 `~/.claude/rules/pstack-models.md`는 pstack과 같다. 스킬 본문은 Cursor 이름으로 쓰여 있고 [Claude Code 어댑터](./docs/harness/claude-code.md)가 Claude Code 이름으로 바꿔 준다.
+
+## 설치
+
+저장소를 받은 뒤 한 세션에서만 써 보려면:
+
+```bash
+claude --plugin-dir /path/to/dstack
+```
+
+[Doggy-Footprint/claude-plugins](https://github.com/Doggy-Footprint/claude-plugins) 마켓플레이스에 등록한 뒤에는:
+
+```bash
+claude plugin marketplace add Doggy-Footprint/claude-plugins
+claude plugin install dstack@doggy-footprint
+```
+
+## upstream
+
+첫 커밋은 `cursor/plugins@398a4386`의 `harness/pstack/claude-code`(pstack 0.15.50)를 고치지 않고 옮긴 것이다. 그래서 `git diff <첫 커밋>`이 dstack이 pstack에서 바꾼 전부다. pstack의 새 버전을 받을 때는 같은 경로의 새 트리를 이 커밋 위에 올린 뒤 병합한다.
+
+아래는 pstack README 원문이다. Cursor 설치 방법과 `pstack@cursor-plugins`는 pstack 얘기이고, dstack에서는 명령 접두사를 `/dstack:`으로 읽는다.
+
+---
+
 # pstack
 
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
@@ -77,7 +116,7 @@ morning.
 | [refactoring](./skills/poteto-mode/playbooks/refactoring.md) | a behavior-preserving change to structure or shape. |
 | [prototype](./skills/poteto-mode/playbooks/prototype.md) | a throwaway sketch to make a design or behavioral decision cheaply, or to settle an empirical fork by observing it. |
 | [visual parity](./skills/poteto-mode/playbooks/visual-parity.md) | pixel-exact ui equivalence between two implementations. |
-| [authoring a skill](./skills/poteto-mode/playbooks/authoring-a-skill.md) | writing or editing a SKILL.md. |
+| [authoring a skill](./skills/poteto-mode/playbooks/authoring-a-skill.md) | writing or editing a SKILL.md, through [`/instruct`](./skills/instruct/SKILL.md). |
 | [eval](./skills/poteto-mode/playbooks/eval.md) | test how a skill or prompt change affects agent behavior, blinded. |
 | [babysit](./skills/poteto-mode/playbooks/babysit.md) | drive a pr or a stack to merge-ready: conflicts, review threads, ci. |
 | [shipping](./skills/poteto-mode/playbooks/shipping.md) | independently verify a green stack, then land the contiguous verified run bottom-up through github by default or origin when available. |
@@ -142,6 +181,7 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
 | [`/make-bot-ui`](./skills/make-bot-ui/SKILL.md) | you want a page or dashboard whose buttons wake a Grok Bot over a webhook, including the sender-key handoff and Tailscale. |
 | [`/setup-pstack`](./skills/setup-pstack/SKILL.md) | you want to pick which models pstack uses per role. detects your models and writes a config rule. |
 | [`/reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
+| [`/instruct`](./skills/instruct/SKILL.md) | you're writing or improving a skill, a subagent definition, or a tool description. skill text is written from intent, tool text from checked facts, the draft is revised from small trial runs, and the change is kept only after it wins an a/b test. dstack only. |
 | [`/correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
 | [`/teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
 | [`/tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
