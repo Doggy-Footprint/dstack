@@ -61,6 +61,10 @@ Writing a skill matches the [Authoring or modifying a skill playbook](../../skil
 
 Two special cases have their own generators. A skill that must drive your app and prove behavior is a verification skill, so use [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md) and [`/maintain-verification-skill`](../../skills/maintain-verification-skill/SKILL.md) instead. A skill that checks a property of your code with a model checker, a proof, or another verifier is a formal verification skill, so use [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) and [`/maintain-formal-verification-skill`](../../skills/maintain-formal-verification-skill/SKILL.md). [Verify and ship](./06-verify-and-ship.md#prove-a-property-with-a-formal-verification-skill) covers both kinds.
 
+## Add skills to one repo
+
+The skills this page generates are files in the repo. Commit them and they load for everyone who opens that repo, and for no other repo. `/poteto-mode` finds them without being told.
+
 ## Write docs to a standard with `/technical-writing`
 
 Skills aren't the only prose you ship. For docs, RFCs, readmes, PR descriptions, and commit messages:
