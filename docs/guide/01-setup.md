@@ -30,6 +30,15 @@ You only override what you care about. A role with no line in the rule keeps the
 
 You might be wondering what happens if you use Auto. Set a role to `inherit-parent` or `auto` and pstack omits the subagent `model` field, so the subagent inherits your parent chat model. Both values mean the same thing, and neither is a model slug. For a panel role the value is a list, and one subagent runs per entry, so the list length sets the panel size. Setup also configures `swarm workers`, the default model for every `/swarm` worker unless a race names a model for each arm.
 
+## Give one repo its own settings
+
+Your model rule applies to every repo you open. A repo can differ in two ways with no change to the plugin.
+
+- **Models.** Put a rule file with the same name in the repo's own rules folder, with one line for each role that differs. In that repo, those lines win over your own rule. A role the file leaves out keeps its line from your own rule. `/setup-pstack` writes only your own rule, so write this file by hand.
+- **Conventions.** State them in the repo's agent instruction file. When it names the trunk branch and a title format for commits and PRs, the Opening a PR playbook uses them in place of its own.
+
+Commit both files and the settings reach everyone who works in the repo.
+
 ## Accept the verification offers, or don't
 
 At the end of setup, `/setup-pstack` looks for a way to prove app behavior in your project, either a `verify-*` skill or an existing harness. If it finds neither, it offers once to generate one with [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md).
