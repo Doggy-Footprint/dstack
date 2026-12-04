@@ -8,4 +8,4 @@
 
 When in doubt, delete. Keep only prose that changes a decision. Match tone to scope. Point at structural sources (types, READMEs, config) per the **encode-lessons-in-structure** principle skill. Delegate to other skills by path. Don't restate. A workflow you keep hitting but isn't captured → propose a new skill.
 
-**Reply:** the **instruct** skill's reply, then validation notes.
+**Reply:** what the trial runs and the A/B test showed, then validation notes.
