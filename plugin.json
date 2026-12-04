@@ -1,7 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dstack",
-  "version": "0.1.0",
   "description": "Doggy-Footprint's personal fork of pstack (by Lauren Tan): rigorous agent workflows for Claude Code, plus instructions written from intent and proven by runs.",
   "author": {
     "name": "Doggy-Footprint"
