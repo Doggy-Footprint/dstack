@@ -1,6 +1,7 @@
 ---
 name: instruct
 description: Write or revise the instruction text an agent reads. Covers a skill's SKILL.md, a subagent definition, and a tool's description and parameter docs, MCP tools included. Applies to any edit that could change what an agent does with the text, trimming and restructuring included, and not to minor edits.
+disable-model-invocation: true
 ---
 
 ## Instruct
