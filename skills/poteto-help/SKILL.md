@@ -156,7 +156,7 @@ For a run that drifts, [`references/prompting.md`](references/prompting.md) has 
 
 - [`/automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `/poteto-mode`.
 - [`/reflect`](../reflect/SKILL.md) after a session turns its lessons into skill edits the user approves.
-- [`/instruct`](../instruct/SKILL.md) writes or improves a skill or a tool description. It writes skill text from intent and tool text from checked facts, revises from small trial runs, and ends with an A/B test. `/poteto-mode write a skill for <workflow>` runs the authoring playbook, which follows it. The eval playbook holds the blinding rules.
+- [`/instruct`](../instruct/SKILL.md) writes or improves a skill or a tool description. `/poteto-mode write a skill for <workflow>` runs the authoring playbook, which follows it.
 - Fix a misbehaving skill in its own PR, not inside the feature work where it went wrong.
 
 [Guide page 9](../../docs/guide/09-make-it-yours.md) covers each of these.
