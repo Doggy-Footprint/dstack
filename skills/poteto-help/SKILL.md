@@ -99,7 +99,7 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Pick a model for each role and a reasoning budget | [`/setup-pstack`](../setup-pstack/SKILL.md) |
 | Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
-| Write or improve a skill, a subagent definition, or a tool description, and prove the change with an A/B test | [`/instruct`](../instruct/SKILL.md) |
+| Write or improve a skill, a subagent definition, or a tool description, check how agents read it, and prove the final change with an A/B test | [`/instruct`](../instruct/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
 | Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Find their way around pstack | `/poteto-help` |
