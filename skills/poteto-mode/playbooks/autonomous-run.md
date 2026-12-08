@@ -2,17 +2,22 @@
 
 **You own the exit condition and the picture of the code. Define done, direct the work, and drive to done without stopping.**
 
-Everything the run knows is in the project's `loop/` folder, committed. Start from those files, and go back to them after a compaction or in a new session. What you remember of the conversation is not state.
+The run's state is the files in the project's `loop/` folder, committed. Start from them, and go back to them after a compaction or in a new session.
+
+| File | Holds | Changes when |
+|---|---|---|
+| `charter.md` | the operator's words: the goal, the exit condition as a checkable predicate, what is in and out of scope | the operator says so |
+| `queue.md` | the work for the charter's goal, each item open, doing, landed, parked or dropped | you decide the work |
+| `redteam.md` | what ordinary use does not meet: extreme inputs, a failing disk or environment, load | anyone finds one |
+| `log.tsv` | every iteration, via the **show-me-your-work** skill | each iteration |
 
 1. Work in a worktree made for this run. If you are not in one, create it.
-2. Before any work, write `loop/charter.md` from the operator's words: the goal, the exit condition as a checkable predicate (tests green, repro fixed, all N PRs merged, pixel-diff zero), and what is in and out of scope. Where the operator's words leave a gap, take the narrower reading and write it down as an assumption. The charter changes only when the operator says so. Whatever the operator says later goes into it before you act on it.
-3. Keep `loop/queue.md`, every piece of work with its state: open, doing, landed, parked or dropped. You read the code and decide the work. Subagents build it. Cut each item so that its builder needs to read only the code of its own feature. Pick each subagent's reasoning level for the job, per the Subagents section.
-4. Each iteration makes the smallest change the evidence justifies, verifies it against the predicate, commits if it advanced, discards changes that didn't help. Belt-and-suspenders that "might help" gets reverted, not left to ride.
-5. An item lands only after a fresh subagent has checked it with the **agent-qa** skill and saved its report under `loop/qa/`. Neither the commit nor the next item waits for a verifier. One verifier checks everything built since the last one, after every 10 built items and when no open work is left.
-6. Mid-run discoveries that support the goal are the run's to fix: broken skills, related bugs, flaky verifiers, review noise, tooling failures, orphaned follow-ups, and fixable drift. The subagent that finds one does not fix it. A fresh subagent does, after the work the charter names, and before it only when that work cannot go on without the fix. A discovery that ordinary use does not meet (extreme inputs, a failing disk or environment, load) never joins the queue, whoever finds it. It goes into `loop/redteam.md`. Put out-of-band fixes in their own PR. Do not park reversible work for the human or use `AskQuestion`. Surface only irreversible actions, genuine product or preference calls no experiment can settle, or a real dead end. Keep the predicate as the main drive.
-7. Log every iteration in `loop/log.tsv` via the **show-me-your-work** skill, a row for what changed and whether the predicate moved. Commit the log.
-8. Checkpoint before the first change, after every 10 landed items, and when no open work is left. A fresh subagent runs agent-qa as a bug hunt. Another fresh subagent audits the run: which work traces to nothing in the charter, whether the evidence of landed items shows what the log claims, and what went wrong more than once, with the one change to the project that would prevent it.
-9. Red team once, when the predicate is met, no open work is left and a checkpoint adds none. A fresh subagent attacks the product with what ordinary use does not meet and adds what it finds to `loop/redteam.md`. A fresh subagent fixes that list in one round, and a verifier checks the fixes and that every case that passed before still passes. What is left goes into the reply. Do not red team again.
-10. Stop when the red team round is done and the predicate still holds. A plateau is not a stop, so keep going and pivot your approach to push past it. Surface a genuine dead end rather than spinning, and never relax the predicate to declare victory. When the run is done, move the files in `loop/` to `loop-log/<date>-<goal>/`.
+2. Write the charter before any work. Where the operator's words leave a gap, take the narrower reading. Whatever the operator says later goes into the charter before you act on it.
+3. You read the code and decide the work. Subagents build it and commit it. Cut each item so that its builder needs to read only the code of its own feature.
+4. An item lands only after a fresh subagent has checked it with the **agent-qa** skill and saved its report under `loop/qa/`. One verifier checks everything built since the last one, after every 10 built items and when no open work is left. Neither the commit nor the next item waits for it.
+5. The subagent that finds a problem does not fix it. A fresh subagent does, after the work the charter names, and before it only when that work cannot go on without the fix. A problem outside the charter's scope is not fixed. It goes into the reply.
+6. Checkpoint before the first change, after every 10 landed items, and when no open work is left. A fresh subagent runs agent-qa as a bug hunt. Another audits the run: which work traces to nothing in the charter, whether the evidence of landed items shows what the log claims, and what went wrong more than once, with the one change to the project that would prevent it.
+7. Red team once, when the predicate is met, no open work is left and a checkpoint adds none. A fresh subagent attacks the product and adds what it finds to `redteam.md`. A fresh subagent fixes that list in one round, and a verifier checks the fixes and that every case that passed before still passes. What is left goes into the reply.
+8. Stop when the red team round is done and the predicate still holds. Move the files in `loop/` to `loop-log/<date>-<goal>/`.
 
 **Reply:** answer from the files, on stop and whenever the operator asks what happened. Put what needs the operator first, then the exit condition, iterations run, what landed, what was discarded, final predicate state.
