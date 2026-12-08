@@ -1,0 +1,15 @@
+{
+  "base": "6e4cebafd46ea6a4eeb57434a9cbf51dc517d602",
+  "goal": [
+    "3e006e4541f2e4ead5cb9bb34958544e820b5088",
+    "d24cd665908047d4915cc392a964393996e94ebc",
+    "70302de70ea4a1f35f7ace230f5174afbf9fc3da",
+    "75d2e2fda301b259f835021a6f199fcb3fc27711"
+  ],
+  "rules_file": "AGENTS.md",
+  "rules_section": "Codebase Isolation",
+  "scenarios": "fixtures/scenarios",
+  "scenario_test": "src/app/scenarios.test.ts",
+  "features": "src/features",
+  "install": "npm ci --no-audit --no-fund"
+}
