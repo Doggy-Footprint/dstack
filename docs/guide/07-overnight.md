@@ -32,7 +32,7 @@ Walk through what each line buys you:
 - "done means..." turns the goal into checks every iteration can run.
 - "fresh worktree off `<base>`" keeps the run from colliding with anything else you have open.
 - "don't ask me before committing" pre-answers the permission the agent would otherwise block on.
-- `/loop` is Cursor's built-in wake mechanism, not a pstack skill. The [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md) uses it to re-check the finish condition on events or a heartbeat.
+- `/loop` is Cursor's built-in wake mechanism, not a pstack skill. The [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md) does not use it. It keeps its state in the project's `loop/` folder and continues from those files.
 - The escape hatch lets it stop at a genuine dead end and write up why, which beats eight hours of creative goal reinterpretation.
 
 Because you'll review this work after stepping away, `/poteto-mode` routes it through [`/figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs the run's phases before any code and wires in the decision log.
@@ -43,17 +43,18 @@ To stop a run on purpose, tell the agent to pause, or that you're about to go of
 
 ```mermaid
 flowchart TD
-    A[Check the finish condition] --> B[Make the smallest justified change]
-    B --> C[Verify against the real artifact]
-    C --> D{Progress?}
-    D -->|Yes| E[Commit]
-    D -->|No| F[Discard]
-    E --> G[Log one decision row]
-    F --> G
-    G --> A
+    A[Write the charter] --> B[Decide the next item from the code]
+    B --> C[A subagent builds and commits it]
+    C --> D{10 built, or nothing open?}
+    D -->|No| B
+    D -->|Yes| E[A fresh subagent verifies the batch]
+    E --> F{Finish condition met, nothing open?}
+    F -->|No| B
+    F -->|Yes| G[One red team round]
+    G --> H[Stop and archive loop/]
 ```
 
-One change, one check, one log row, every iteration. Changes that didn't help get discarded, not left to ride. A plateau means pivot, not stop, and the finish condition never quietly relaxes to declare victory.
+The main agent reads the code and decides the work. Subagents build it. An item counts as landed only after a subagent that did not build it has checked it. Every iteration gets one log row. A problem outside the goal is not fixed. The reply names it.
 
 ## The morning audit
 
