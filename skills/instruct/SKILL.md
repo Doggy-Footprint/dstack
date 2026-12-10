@@ -18,6 +18,10 @@ Shape a skeletal draft based on necessity. Prioritize cutting over adding. All e
 - Use interpretation tests: fresh sub-agents report how they understand the text, then add or remove content based on their feedback.
 
 ## A/B Testing
-Construct an A/B testing rubric starting with the minimal essentials, then adding based on the editing purpose. The new version must perform at least as well as the old one on the essentials, and outperform it on the newly added criteria.
+Use A/B testing only when interpretation tests and trial runs cannot settle the edit.
 
--Run the A/B test once, just before applying the final version.
+Do not run A/B testing without user approval. Apply the edit first, then propose an A/B test with the baseline, rubric (essentials and added criteria), a task not used in trial runs, and sample size (default: 1 run per arm).
+
+In multi-session or autonomous runs, commit pending A/B proposals to run state and surface them when reporting; otherwise, report them in the session reply or PR body. If edited again before approval, keep the earliest unverified baseline and update the proposal.
+
+Run the new version (B) first. If B fails essentials, revise without running the baseline (A). Run A on the same task; keep B only if it matches A on essentials and either outperforms A on added criteria or matches A with less text. Otherwise, revert or revise.
