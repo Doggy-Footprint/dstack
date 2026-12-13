@@ -25,7 +25,7 @@ Ground rules:
 - **Called again after a fix**: rerun every case that is not retired on the new build. Do not carry over verdicts from the earlier build.
 - **Adding cases after implementation** is allowed in two situations: the diff reveals an existing feature that is affected, or you see a defect outside the cases. Mark each added case "added after implementation" and save it in the case document.
 - **When the plan changes**: before the next implementation, add cases or mark cases "retired".
-- **Called after implementation with no case document, or with a plan change not yet reflected**: before reading this implementation's changes, create or update the document with steps 1 to 3. State in the report that you did so.
+- **Every call after implementation**: before reading the implementation's changes, compare the plan with the case document. If the document is missing or does not reflect the plan, create or update it with steps 1 to 3, and state in the report that you did so.
 
 ## Step 1. Fix the target
 
@@ -56,7 +56,7 @@ One case is one failure hypothesis. Write it as one table row.
 | Risk | Which step 2 item it comes from |
 | Precondition | Starting state and data |
 | Steps | Concrete inputs and actions, so that a different executor performs the same operation |
-| Expected result | One observable fact. Include what is read and by what means |
+| Expected result | Observable facts. Include what is read and by what means |
 | Basis | See "Basis" below |
 | If broken | How this observation differs when the defect is present |
 
