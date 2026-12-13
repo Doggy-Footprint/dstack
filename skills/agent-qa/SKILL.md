@@ -6,11 +6,11 @@ disable-model-invocation: true
 
 ## Overview
 
-QA produces "what is broken, and what is still unknown", not a pass count. Without guidance, an agent only checks that features work. Error paths never run, checks that pass even when the product is broken slip in, and work that never ran gets buried under "done".
+QA produces "what is broken, and what is still unknown", not a pass count.
 
 Ground rules:
 
-- Put the files QA creates (case document, scripts, evidence) only where the caller specifies. If the caller names no place, use the project's `qa/` folder. Do not change any other project file.
+- Put the files QA creates (case document, scripts, evidence, report) only where the caller specifies. If the caller names no place, use the project's `qa/` folder. Do not change any other project file.
 - Do not fix the defects you find.
 - Do not ask the user questions during the run. Collect them under open questions.
 
@@ -21,9 +21,9 @@ Ground rules:
 **Feature verification**: in a plan → implement → verify loop, this skill is called once before implementation and again after it. Follow the caller's instruction on which call this is. Without an instruction, decide by whether the planned change is already in the code.
 
 - **Before implementation**: do steps 1 to 3 and save the case document as `<feature name>.md`. Write the open questions and the risks you could not write a case for into the same document. Leave blank any step or observation detail that depends on a screen or command that does not exist yet.
-- **After implementation**: read the case document, record the build or commit in the target, fill in the blank details, then do steps 4 to 6. Do not change an expected result or an "If broken" cell unless step 5 allows it. An expected result written after seeing the implementation carries the same misunderstanding as the implementation.
+- **After implementation**: read the case document, record the build or commit in the target, fill in the blank details, then do steps 4 to 6. Do not change an expected result unless step 5 allows it. An expected result written after seeing the implementation carries the same misunderstanding as the implementation.
 - **Called again after a fix**: rerun every case that is not retired on the new build. Do not carry over verdicts from the earlier build.
-- **Adding cases after implementation** is allowed in two situations: the change log reveals an existing feature that is affected, or you see a defect outside the cases. Mark each added case "added after implementation" and save it in the case document.
+- **Adding cases after implementation** is allowed in two situations: the diff reveals an existing feature that is affected, or you see a defect outside the cases. Mark each added case "added after implementation" and save it in the case document.
 - **When the plan changes**: before the next implementation, add cases or mark cases "retired".
 - **Called after implementation with no case document, or with a plan change not yet reflected**: before reading this implementation's changes, create or update the document with steps 1 to 3. State in the report that you did so.
 
@@ -35,7 +35,7 @@ If no scope is given, a bug hunt covers the whole project. Feature verification 
 
 ## Step 2. List the risks
 
-Read the documentation and the code. For each feature in scope, write what could go wrong in each area below that applies. Sort the risks by damage: data loss or permission leak > feature unusable > wrong result > display problem. Do steps 3 and 4 in this order. In a bug hunt, write and run the cases for one risk before moving to the next risk.
+Read the documentation and the code. For each feature in scope, write what could go wrong in each area below that applies. Sort the risks by damage: data loss or permission leak > feature unusable > wrong result > display problem. Do steps 3 and 4 in damage order. In a bug hunt, write and run the cases for one risk before moving to the next risk.
 
 - Irreversible operations: delete, overwrite, move
 - External input and trust boundaries: corrupted or crafted files, data sent by other programs, unexpected user input
@@ -71,7 +71,7 @@ Good example:
 - Precondition: a folder with `a.txt` (1 KB), `b.txt` (3 KB), `c.txt` (2 KB)
 - Steps: change the sort to size, descending
 - Expected result: the file names in the list dump are in the order b, c, a
-- If broken: the order stays a, b, c, or becomes ascending a, c, b
+- If broken: the order stays a, b, c
 
 ### Basis
 
