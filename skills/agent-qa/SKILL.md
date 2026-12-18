@@ -31,11 +31,15 @@ Ground rules:
 
 Write down the scope, the execution environment, and the build or commit under test. Verdicts are valid only for this target.
 
-If no scope is given, a bug hunt covers the whole project. Feature verification covers the feature being changed and the existing features that the change affects. Before implementation, estimate the affected features from the plan and the existing code.
+Scope is what users do, not folders. When the caller names code folders, every flow that passes through them is in scope from its first step to its last, whichever folder holds the code. If no scope is given, a bug hunt covers the whole project. Feature verification covers the feature being changed and the existing features that the change affects. Before implementation, estimate the affected features from the plan and the existing code.
 
-## Step 2. List the risks
+## Step 2. List what to check
 
-Read the documentation and the code. For each feature in scope, write what could go wrong in each area below that applies. Sort the risks by damage: data loss or permission leak > feature unusable > wrong result > display problem. Do steps 3 and 4 in damage order. In a bug hunt, write and run the cases for one risk before moving to the next risk.
+Make two lists.
+
+**Everyday use.** For each feature in scope, list what a user does with it in ordinary use, from entering it to leaving it. Take the list from the running product and the documentation, then from the code. Before implementation, take it from the plan. A step the code does not handle still belongs on the list.
+
+**Risks.** Read the documentation and the code. For each feature in scope, write what could go wrong in each area below that applies. Sort the risks by damage: data loss or permission leak > feature unusable > wrong result > display problem.
 
 - Irreversible operations: delete, overwrite, move
 - External input and trust boundaries: corrupted or crafted files, data sent by other programs, unexpected user input
@@ -44,11 +48,13 @@ Read the documentation and the code. For each feature in scope, write what could
 - Environment differences: screen size, platform version, storage full or read-only, network loss
 - Boundary values: empty, one, maximum, very long or very large input
 
-Also include cases that confirm normal behavior.
+Run every everyday flow once before the first risk case. A defect there reaches every user, and the risk cases start from these flows. Then do steps 3 and 4 for the risks in damage order. In a bug hunt, write and run the cases for one risk before moving to the next risk.
 
 ## Step 3. Write a case for each risk
 
 One case is one failure hypothesis. Write it as one table row.
+
+An everyday flow is one case. Its hypothesis is that a user cannot get through the flow. Write what the user sees after each step, and in "If broken" what the screen shows when that step fails.
 
 | Column | Content |
 | --- | --- |
