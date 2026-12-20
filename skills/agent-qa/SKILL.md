@@ -10,7 +10,7 @@ QA produces "what is broken, and what is still unknown", not a pass count.
 
 Ground rules:
 
-- Put the files QA creates (case document, scripts, evidence, report) only where the caller specifies. If the caller names no place, use the project's `qa/` folder. Do not change any other project file. Build output and files the product writes while under test are exempt.
+- Put the files QA creates (case document, scripts, evidence, report) only where the caller specifies. If the caller names no place, use the project's `qa/` folder. Do not change any other project file.
 - Do not fix the defects you find.
 - Do not ask the user questions during the run. Collect them under open questions.
 
@@ -35,22 +35,22 @@ Scope is what users do, not folders. When the caller names code folders, every f
 
 ## Step 2. List what to check
 
-**Everyday use.** For each feature in scope, list what a user does with it in ordinary use, from start to finish, including how they leave it. Take the list from the product and its documentation first, then from the code. Before implementation, take it from the plan. A step the code does not handle still belongs on the list.
+**Everyday use.** For each feature in scope, list what a user does with it in ordinary use, from entering it to leaving it. Take the list from the running product and the documentation, then from the code. Before implementation, take it from the plan. A step the code does not handle still belongs on the list.
 
-**Risks.** Read the documentation and the code. For each feature in scope, write what could go wrong in each area below that applies. Sort the risks by damage: data loss, permission leak, or a wrong result the user would not notice > feature unusable > visible wrong result > display problem.
+**Risks.** Read the documentation and the code. For each feature in scope, write what could go wrong in each area below that applies. Sort the risks by damage: data loss or permission leak > feature unusable > wrong result > display problem.
 
-- Irreversible operations: delete, overwrite, move, send, charge, publish
-- Trust boundaries: crafted or corrupted input, data from other programs, another user's data, access without login or with an expired session
-- Interruption and concurrency: cancel or failure midway, rerun or retry after a failure, two operations at once
-- State: restart, power loss, screen re-creation, return from background, data and settings left by an earlier version
-- Environment: platform and runtime versions, locale and time zone, screen size, storage full or read-only, slow or lost network
-- Size and time: empty, one, maximum, very long or very large input, long or repeated runs
+- Irreversible operations: delete, overwrite, move
+- External input and trust boundaries: corrupted or crafted files, data sent by other programs, unexpected user input
+- Interruption and concurrency: cancel midway, failure midway, two operations running at once
+- State restoration: restart, screen re-creation, return from background
+- Environment differences: screen size, platform version, storage full or read-only, network loss
+- Boundary values: empty, one, maximum, very long or very large input
 
 Run every everyday flow once before the first risk case. Then take the risks in damage order. In a bug hunt, write and run the cases for one risk before moving to the next risk.
 
-## Step 3. Write the cases
+## Step 3. Write a case for each risk
 
-One case is one failure hypothesis. Write it as one table row before you run it.
+One case is one failure hypothesis. Write it as one table row.
 
 An everyday flow is one case. Its hypothesis is that a user cannot get through the flow. Write what is observed after each step, and in "If broken" what is observed instead when that step fails.
 
@@ -66,7 +66,7 @@ An everyday flow is one case. Its hypothesis is that a user cannot get through t
 
 If you cannot fill "If broken" concretely, the check passes even when the defect is present, so it is not a case.
 
-No crash, no hang, no failure reported as success, and no data damage beyond what the expected result states are common conditions for every case. Breaking one is a Fail, even when the expected result is open. In the expected result cell, write a fact that only this case can show.
+No crash, no hang, and no data damage beyond what the expected result states are common conditions for every case. Breaking one is a Fail, even when the expected result is open. In the expected result cell, write a fact that only this case can show.
 
 Bad example: "Change the sort order and check that it looks right."
 
@@ -74,7 +74,7 @@ Good example:
 
 - Precondition: a folder with `a.txt` (1 KB), `b.txt` (3 KB), `c.txt` (2 KB)
 - Steps: change the sort to size, descending
-- Expected result: the listed file names are in the order b, c, a
+- Expected result: the file names in the list dump are in the order b, c, a
 - If broken: the order stays a, b, c
 
 ### Basis
@@ -84,7 +84,7 @@ Take the expected result from the sources below. When sources disagree, follow t
 1. Acceptance criteria in the plan (feature verification)
 2. Project documentation
 3. Intent visible in the code: names, comments, existing tests
-4. Invariants: load after save returns the original, undo restores the earlier state, existing data is unchanged after a failed operation, behavior the change does not target matches the build before the change
+4. Invariants: load after save returns the original, undo after delete restores the state, existing data is unchanged after a failed operation
 5. Consistency within the product
 6. Other products of the same kind. Use this only when you can name the product and describe its behavior concretely.
 
@@ -94,9 +94,9 @@ If there is no basis, or sources of the same rank disagree, do not invent an exp
 
 Actually run each case and keep evidence for it: the commands run and their output, screenshots, logs, file contents. Reading the code and judging "this will work" is not running. A case you cannot run stays in the list as Not run. Do not delete it.
 
-- **Path**: run through the path a user uses (UI, CLI, API, installed package). Go to a lower layer only when that path cannot create the condition, and say so in the evidence. An existing test's result counts as evidence only when that test contains the case's steps and expected result as written.
-- **Data**: run in a test-only environment (emulator, temporary folder, test database) with data created for the test. Do not touch the user's real data, and do not trigger real messages, payments, or production services. Use a sandbox or a stub, the project's or one you write, and say which. If you cannot, those steps are Not run.
-- **Can the check fail?** Skip the action or change the input so that the expected result does not hold, then see that the same check fails. Example: check the order without changing the sort. This is mandatory for cases in the top damage rank, and optional for the rest. If the check does not fail, fix the observation method. If you cannot fix it, the verdict is Inconclusive. When the call verifies a bug fix, also keep the failure on the pre-fix build as evidence. If an earlier report already holds it, point to that report.
+- **Path**: run through the path a user uses (UI, CLI, API). Go to a lower layer only when that path cannot create the condition, and say so in the evidence. An existing test's result counts as evidence only when that test contains the case's steps and expected result as written.
+- **Data**: run in a test-only environment (emulator, temporary folder, test database) with data created for the test. Do not touch the user's real data.
+- **Can the check fail?** Skip the action or change the input so that the expected result does not hold, then see that the same check fails. Example: check the order without changing the sort. This is mandatory for cases under data loss or permission leak risks, and optional for the rest. If the check does not fail, fix the observation method. If you cannot fix it, the verdict is Inconclusive. When the call verifies a bug fix, also keep the failure on the pre-fix build as evidence. If an earlier report already holds it, point to that report.
 - **No way to observe**: look for a lower layer where the result can be measured. Example: for audio pitch, analyze the frequency of the output audio data. If you find none, the case is Not run. Do not turn it into a checklist for a person to check instead.
 
 ## Step 5. Assign verdicts
@@ -120,7 +120,7 @@ Write the report in this order.
 
 1. Target
 2. Conclusion (feature verification only). "Failed" if any case failed. "Unconfirmed" if no case failed and item 3 or item 5 has entries. "Passed" if both are empty. Whether to proceed on "Unconfirmed" is the caller's decision.
-3. Not verified: Inconclusive and Not run cases with their reasons, and risks you could not write a case for or did not reach
+3. Not verified: Inconclusive and Not run cases with their reasons, and risks you could not write a case for
 4. Failed cases: the actual observation and the evidence
 5. Suspicions
 6. Passed cases
