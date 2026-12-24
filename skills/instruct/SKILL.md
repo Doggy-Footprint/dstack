@@ -24,4 +24,4 @@ Do not run A/B testing without user approval. Apply the edit first, then propose
 
 In multi-session or autonomous runs, commit pending A/B proposals to run state and surface them when reporting; otherwise, report them in the session reply or PR body. If edited again before approval, keep the earliest unverified baseline and update the proposal.
 
-Run the new version (B) first. If B fails essentials, revise without running the baseline (A). Run A on the same task; keep B only if it matches A on essentials and either outperforms A on added criteria or matches A with less text. Otherwise, revert or revise.
+Blind the runs and the judge as the Eval playbook (`../poteto-mode/playbooks/eval.md`) does. Run the new version (B) first. If B fails essentials, revise without running the baseline (A). Run A on the same task; keep B only if it matches A on essentials and either outperforms A on added criteria or matches A with less text. Otherwise, revert or revise.

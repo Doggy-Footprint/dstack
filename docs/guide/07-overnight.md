@@ -23,7 +23,7 @@ A good handoff has the goal, the finish condition, permissions, and an escape ha
 /poteto-mode im going to bed. migrate every caller to the new parser in a fresh worktree off <base>.
 done means zero old callers, all parser fixtures pass, old api deleted.
 keep a decision log. don't ask me before committing.
-/loop until done. if you're truly stuck after a few hours, stop and write up why.
+keep going until done. if you're truly stuck after a few hours, stop and write up why.
 ```
 
 Walk through what each line buys you:
@@ -32,10 +32,10 @@ Walk through what each line buys you:
 - "done means..." turns the goal into checks every iteration can run.
 - "fresh worktree off `<base>`" keeps the run from colliding with anything else you have open.
 - "don't ask me before committing" pre-answers the permission the agent would otherwise block on.
-- `/loop` is Cursor's built-in wake mechanism, not a pstack skill. The [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md) does not use it. It keeps its state in the project's `loop/` folder and continues from those files.
+- "keep going until done" ties the end of the run to those checks, not to a duration.
 - The escape hatch lets it stop at a genuine dead end and write up why, which beats eight hours of creative goal reinterpretation.
 
-Because you'll review this work after stepping away, `/poteto-mode` routes it through [`/figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs the run's phases before any code and wires in the decision log.
+Because you're away, `/poteto-mode` routes this to the [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md). It keeps the run's state in the `loop/` folder of the run's worktree and continues from those files, so a new session can pick it up. If you worry that the session will go quiet, send `/loop keep going on the run in loop/ until it stops` as a second message, with no interval. It wakes the session, and the files say what to do next. Don't start with `/loop /poteto-mode`, because a loop can't turn the mode on.
 
 To stop a run on purpose, tell the agent to pause, or that you're about to go offline or restart Cursor. The [Pause safely playbook](../../skills/poteto-mode/playbooks/pause-safely.md) finishes or backs out of the current step, commits a work-in-progress checkpoint, and writes a resume note. A fresh chat picks the work up from that note through the Session pickup playbook. Saying "keep going" never triggers a pause.
 
@@ -45,7 +45,7 @@ To stop a run on purpose, tell the agent to pause, or that you're about to go of
 flowchart TD
     A[Write the charter] --> B[Decide the next item from the code]
     B --> C[A subagent builds and commits it]
-    C --> D{10 built, or nothing open?}
+    C --> D{10 built, or nothing can start?}
     D -->|No| B
     D -->|Yes| E[A fresh subagent verifies the batch]
     E --> F{Finish condition met, nothing open?}
@@ -54,11 +54,11 @@ flowchart TD
     G --> H[Stop and archive loop/]
 ```
 
-The main agent reads the code and decides the work. Subagents build it. An item counts as landed only after a subagent that did not build it has checked it. Every iteration gets one log row. A problem outside the goal is not fixed. The reply names it.
+The main agent reads the code and decides the work. Subagents build it. An item counts as landed only after a subagent that did not build it has checked it and it passed. An item that builds on another waits for that one to land, and unrelated items start right away. After two misses, a fresh subagent works out whether the item can be solved, and the run may park it and tell you. Every iteration gets one log row. A problem outside the goal is not fixed. The reply names it.
 
 ## The morning audit
 
-[`/show-me-your-work`](../../skills/show-me-your-work/SKILL.md) is what makes the run reviewable. Each row records the time, phase, decision, reason, an evidence pointer, and the result, in a TSV at `decisions.tsv` (or `.audit/<task-slug>.tsv` when several runs share a directory). It stays local by default. Commit it when the work is ambitious enough that a reviewer needs the trail to trust the result.
+[`/show-me-your-work`](../../skills/show-me-your-work/SKILL.md) is what makes the run reviewable. Each row records the time, phase, decision, reason, an evidence pointer, and the result, in a TSV. An Autonomous run keeps it at `loop/log.tsv` and moves it to `loop-log/` when it stops. Other work keeps it at `decisions.tsv` (or `.audit/<task-slug>.tsv` when several runs share a directory), local by default.
 
 When you're back, ask for the run in review form:
 
@@ -66,7 +66,7 @@ When you're back, ask for the run in review form:
 /show-me-your-work catch me up on what you did last night
 ```
 
-Before the skill hands back its summary, it spawns a reviewer on a different model family to read the trail and the transcript, and the reply ends with an Attention section listing what deserves your scrutiny. Read that section first, then the log rows it points at. You're auditing decisions, not re-reading the whole night.
+Before the skill hands back its summary, it spawns a reviewer on a different model family to read the trail and the transcript, and the reply has an Attention section listing what deserves your scrutiny, just before what you must do. Read that section first, then the log rows it points at. You're auditing decisions, not re-reading the whole night.
 
 For a quick status instead of an audit, run [`/ketchup`](../../skills/ketchup/SKILL.md) in the chat that ran the work. It reads only, and tells you in plain words what changed since your last message, with the screenshots and small diagrams the work produced. Then it lists each call waiting on you, such as a merge, an approval, or a choice between options, with its pick, the evidence, and the risk, so you can decide from the reply alone.
 
@@ -118,6 +118,6 @@ Every loop above still waits for you to start it. A scheduled or event-driven au
 
 pstack ships this as a dormant [automation pack](https://github.com/cursor/plugins/blob/main/pstack/automations/benny/README.md) for Slack issue reports. One automation triages each report. The other reproduces confirmed bugs and may prepare a small draft fix. Point an agent at its [`FOR_AGENTS.md`](https://github.com/cursor/plugins/blob/main/pstack/automations/benny/FOR_AGENTS.md) and name the target repository to set it up.
 
-**Pitfall:** a duration is not a finish condition. "work on this for 4 hours" gives the agent nothing to check, and you'll wake up to four hours of motion instead of a result. Give `/loop` a predicate that can pass or fail.
+**Pitfall:** a duration is not a finish condition. "work on this for 4 hours" gives the agent nothing to check, and you'll wake up to four hours of motion instead of a result. Give the run a predicate that can pass or fail.
 
 Next: [Steer with principle names](./08-principles.md).

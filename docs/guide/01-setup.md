@@ -1,18 +1,17 @@
 # Set up pstack
 
-In this page you install the plugin, pick which models pstack uses, and run your first task. Setup is one command plus a short conversation.
+In this page you install the plugin, pick which models pstack uses, and run your first task. Setup is three commands plus a short conversation.
 
 ## Install the plugin
 
-In a Cursor chat, run:
+This copy is dstack, a Claude Code fork of pstack. In Claude Code, run:
 
 ```text
-/add-plugin pstack
+/plugin marketplace add Doggy-Footprint/claude-plugins
+/plugin install dstack@doggy-footprint
 ```
 
-Cursor confirms the plugin is installed.
-
-This copy is dstack, a Claude Code fork of pstack. In Claude Code, run `/plugin marketplace add Doggy-Footprint/claude-plugins`, then `/plugin install dstack@doggy-footprint`. Claude Code prefixes plugin commands, so each command in this guide takes a `dstack:` prefix there, such as `/dstack:setup-pstack`, which writes its model rule to `~/.claude/rules/pstack-models.md`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.
+Claude Code prefixes plugin commands, so each command in this guide takes a `dstack:` prefix there, such as `/dstack:setup-pstack`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.
 
 ## Pick your models
 
@@ -22,7 +21,7 @@ Run:
 /setup-pstack
 ```
 
-[`/setup-pstack`](../../skills/setup-pstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes `~/.cursor/rules/pstack-models.mdc`, a small rule every pstack skill reads.
+[`/setup-pstack`](../../skills/setup-pstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes `~/.claude/rules/pstack-models.md`, a small rule every pstack skill reads.
 
 The defaults are the same as the `large` budget. Code, prose, and judgment run on Opus 5.5 at `xhigh` reasoning, and the review panels and swarm workers run at `high`. No role runs above `xhigh`. Outside a review panel, Fable 5.2 runs only when you name it for a task or after two Opus 5.5 runs of the same brief fail their check. `medium` lowers each role one level and `small` lowers it two, and both spend fewer tokens.
 

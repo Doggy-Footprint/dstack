@@ -26,6 +26,8 @@ Match the check to the change:
 
 Ask for the proof as an artifact you can inspect yourself: the failing test and then the passing one, a before-and-after video, the trace, the screenshot. If the fix already merged, ask for the same check again on main. An artifact beats a plausible explanation, because you can challenge it without replaying the whole run.
 
+To have a feature checked case by case, or to hunt for defects across a project, run [`/agent-qa`](../../skills/agent-qa/SKILL.md). It writes the cases, runs them the way a user would, and reports what is broken and what it could not verify. It fixes nothing.
+
 For a small diff you don't fully trust, [`/blast-radius`](../../skills/blast-radius/SKILL.md) finds what it could break elsewhere. It finds the one fact that makes the change safe and proves that fact by running code, not by arguing for it.
 
 ## Vet a measured number with `/benchmark-checklist`

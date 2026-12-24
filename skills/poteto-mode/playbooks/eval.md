@@ -5,12 +5,14 @@
 **Non-negotiables for blinding:**
 
 - No `eval`, `test`, `judge`, `experiment`, `rubric`, `score`, `compare`, `benchmark`, `candidate`, or `arena` in any directory, file, or prompt the candidate sees.
-- The candidate prompt looks like an organic user request. State the goal, not the meta.
+- The candidate prompt looks like an organic user request. State the goal, not the meta. Leave out the `worker.md` line, and don't use `poteto-agent`.
 - No chain-eliciting cues. Don't ask the candidate to list which skills, principles, or files they applied. Ask for design notes generally and grade chain-following from code shape, not self-report.
 - Sanitize directory and slug names. Use project-shaped names a user might pick.
 - Don't tell the candidate other candidates exist.
 - The judge can know it's judging but sees outputs by sanitized label only, never by model name.
 - Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each came from.
+
+For a skill edit, the **instruct** skill's A/B section replaces step 4. It sets the order of the runs and how many, and you check the new version's essentials yourself before the baseline runs. An operator who asks for this playbook has given the approval it needs.
 
 **Steps:**
 
