@@ -54,7 +54,7 @@ flowchart TD
     G --> H[Stop and archive loop/]
 ```
 
-The main agent reads the code and decides the work. Subagents build it. An item counts as landed only after a subagent that did not build it has checked it and it passed. An item that builds on another waits for that one to land, and unrelated items start right away. After two misses, a fresh subagent works out whether the item can be solved, and the run may park it and tell you. Every iteration gets one log row. A problem outside the goal is not fixed. The reply names it.
+The main agent reads the code and decides the work. Subagents build it. An item counts as landed only after a subagent that did not build it has checked it and it passed. An item that builds on another waits for that one to land. When both change the same file, one subagent can build them in a row, but they still land in that order. Unrelated items start right away. After two misses, a fresh subagent works out whether the item can be solved, and the run may park it and tell you. An item that your own limits keep from being checked is parked too. Where your words leave a behavior open, the run decides it and lists the decision in the reply. Every iteration gets one log row. A problem that was there before the run and is not part of the goal is not fixed. The reply names it.
 
 ## The morning audit
 
@@ -86,7 +86,7 @@ The contract above drives one task to one finish condition. Some nights hold mor
 /poteto-mode autopilot these five changes, but don't merge. i'll land them in the morning.
 ```
 
-A whole program, such as a migration across many packages, has no playbook of its own. `/poteto-mode` routes large or cross-cutting work to [`/figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs one rigorous run for it:
+A whole program, such as a migration across many packages, has no playbook of its own. If you stay with it, `/poteto-mode` routes it to [`/figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs one rigorous run for it. If you leave it running, it is an Autonomous run that designs its work the way `/figure-it-out` does:
 
 ```text
 /poteto-mode migrate every package to the new store. own it until each one is converted and merged. i'll check in twice a day.

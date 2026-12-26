@@ -96,6 +96,7 @@ Actually run each case and keep evidence for it: the commands run and their outp
 
 - **Path**: run through the path a user uses (UI, CLI, API). Go to a lower layer only when that path cannot create the condition, and say so in the evidence. An existing test's result counts as evidence only when that test contains the case's steps and expected result as written.
 - **Data**: run in a test-only environment (emulator, temporary folder, test database) with data created for the test. Do not touch the user's real data.
+- **Resources**: run a case that can use up disk, memory, CPU, processes, network, or any other resource only where that resource is capped, such as a small disk image, a container with limits, or `ulimit`. Check that the cap holds right before the run, and stop everything the case started before you remove it, because without the cap the case uses up the user's machine. If you cannot cap the resource, the case is Not run. A user's limit such as "do not fill the disk" is about their own disk. Filling a small disk image does not break it, so run the same cases as without the limit, capped. Delete what a case created as soon as its evidence is saved, because small files from many repeats fill the disk too. Keep only what later work in the same task can reuse, name it in the report, and delete it when the task ends.
 - **Can the check fail?** Skip the action or change the input so that the expected result does not hold, then see that the same check fails. Example: check the order without changing the sort. This is mandatory for cases under data loss or permission leak risks, and optional for the rest. If the check does not fail, fix the observation method. If you cannot fix it, the verdict is Inconclusive. When the call verifies a bug fix, also keep the failure on the pre-fix build as evidence. If an earlier report already holds it, point to that report.
 - **No way to observe**: look for a lower layer where the result can be measured. Example: for audio pitch, analyze the frequency of the output audio data. If you find none, the case is Not run. Do not turn it into a checklist for a person to check instead.
 
@@ -105,11 +106,11 @@ Actually run each case and keep evidence for it: the commands run and their outp
 | --- | --- |
 | Pass | The case ran, the observation matches the expected result, and there is evidence |
 | Fail | The case ran, and the observation differs from the expected result or a common condition was broken |
+| Pre-existing | Feature verification only. It would be a Fail, but the same steps fail the same way on the build from before any of the plan was implemented, and the plan does not ask for what failed. Steps that build does not have, such as a new command, are a Fail even when an old one fails alike |
 | Inconclusive | The case ran, but pass and fail cannot be told apart |
 | Not run | The case did not reach its observation, including when the environment stopped it. Give the reason |
 
 - **Intermittent**: if the observation differs from the expected result even once on the same target, the verdict is Fail. If a rerun passes, keep Fail and note "intermittent".
-- **Pre-existing**: the verdict is Fail even when this change is not the cause. If you confirmed the same failure on the build before the change, add "pre-existing defect".
 - **Inconclusive** applies in three situations only. The observation window was missed. The check turned out to be unable to fail. The expected result is open. For the first two, keep evidence of what blocked the check.
 - **Changing a check**: do not change a check after a failure in order to make it pass. If the steps or the observation method were misreading the expected result, you may fix them. Then show again, with the step 4 method, that the fixed check can fail, and state the fix in the report. Change an expected result only when you find a higher-ranked basis, and report it together with the verdict from before the change.
 - **Outside the cases**: if you see a defect outside the cases, add it as a case and run it. Record anything you inferred from reading code but could not reproduce by running as a **Suspicion**, separately.
@@ -119,11 +120,12 @@ Actually run each case and keep evidence for it: the commands run and their outp
 Write the report in this order.
 
 1. Target
-2. Conclusion (feature verification only). "Failed" if any case failed. "Unconfirmed" if no case failed and item 3 or item 5 has entries. "Passed" if both are empty. Whether to proceed on "Unconfirmed" is the caller's decision.
+2. Conclusion (feature verification only). "Failed" if any case failed. "Unconfirmed" if no case failed and item 3 or item 5 has entries. "Passed" if both are empty. A case that no environment can run, such as a power loss in the middle of a save, stays in item 3 but does not count here. Whether to proceed on "Unconfirmed" is the caller's decision.
 3. Not verified: Inconclusive and Not run cases with their reasons, and risks you could not write a case for
 4. Failed cases: the actual observation and the evidence
 5. Suspicions
-6. Passed cases
-7. Open questions
+6. Pre-existing defects, as in item 4. They do not change the conclusion
+7. Passed cases
+8. Open questions
 
-Give counts only with all four verdicts together. Do not use "done" or "no problems" beyond what the passed cases cover.
+Give counts only with all five verdicts together. Do not use "done" or "no problems" beyond what the passed cases cover.
