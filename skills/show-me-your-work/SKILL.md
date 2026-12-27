@@ -73,7 +73,7 @@ Before handing back, spawn a subagent on another vendor's model than the one tha
 - Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
 - Gaps the user would otherwise miss on a casual skim.
 
-Every reply for a run that produced a trail has an "Attention" section, after the results and before what the user must do. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value. The model name is not.
+Append the flags to the trail, each as a row that points to specific rows or moments and names the reviewer (`reviewed by <model>`). "No flags" is a row too. The reply names only a flag that changes what the user should do.
 
 ## Reviewing the trail
 

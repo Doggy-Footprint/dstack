@@ -49,11 +49,11 @@ The architecture principles decide where state, validation, and compatibility li
 - [Make Operations Idempotent](../../skills/principle-make-operations-idempotent/SKILL.md) converges retries on the same end state.
 - [Migrate Callers Then Delete Legacy APIs](../../skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) migrates and deletes in one wave.
 - [Separate Before Serializing Shared State](../../skills/principle-separate-before-serializing-shared-state/SKILL.md) removes the sharing before adding coordination.
-- [Isolate Features](../../skills/principle-isolate-features/SKILL.md) keeps each feature's code and job apart from the others, with `core` as the only hub and `shared` for what several need.
+- [Isolate Features](../../skills/principle-isolate-features/SKILL.md) keeps each feature's code and job apart from the others, with `core` as the only hub. `shared` holds only what no feature owns and what must change for all of them at once.
 
 The verification principles define what counts as proof:
 
-- [Prove It Works](../../skills/principle-prove-it-works/SKILL.md) verifies the real artifact, not a proxy.
+- [Prove It Works](../../skills/principle-prove-it-works/SKILL.md) checks the real thing, not a proxy, and matches the check to what a miss would cost.
 - [Fix Root Causes](../../skills/principle-fix-root-causes/SKILL.md) reproduces and traces to the cause before changing code.
 - [Sequence Work into Verifiable Units](../../skills/principle-sequence-verifiable-units/SKILL.md) ends each small unit in a check before starting the next.
 - [Test Behavior, Not Implementation](../../skills/principle-test-behavior-not-implementation/SKILL.md) asserts what the code's users can observe, so a test fails when that behavior breaks and survives a change to the internals.

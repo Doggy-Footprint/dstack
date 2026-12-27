@@ -22,22 +22,21 @@ A good handoff has the goal, the finish condition, permissions, and an escape ha
 ```text
 /poteto-mode im going to bed. migrate every caller to the new parser in a fresh worktree off <base>.
 done means zero old callers, all parser fixtures pass, old api deleted.
-keep a decision log. don't ask me before committing.
+keep a decision log.
 keep going until done. if you're truly stuck after a few hours, stop and write up why.
 ```
 
 Walk through what each line buys you:
 
-- "im going to bed" is a session override. The agent stops asking and keeps going.
+- "im going to bed" tells the agent that you're away. It stops asking, keeps going, and leaves the steps that need your go for the morning.
 - "done means..." turns the goal into checks every iteration can run.
 - "fresh worktree off `<base>`" keeps the run from colliding with anything else you have open.
-- "don't ask me before committing" pre-answers the permission the agent would otherwise block on.
 - "keep going until done" ties the end of the run to those checks, not to a duration.
 - The escape hatch lets it stop at a genuine dead end and write up why, which beats eight hours of creative goal reinterpretation.
 
 Because you're away, `/poteto-mode` routes this to the [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md). It keeps the run's state in the `loop/` folder of the run's worktree and continues from those files, so a new session can pick it up. If you worry that the session will go quiet, send `/loop keep going on the run in loop/ until it stops` as a second message, with no interval. It wakes the session, and the files say what to do next. Don't start with `/loop /poteto-mode`, because a loop can't turn the mode on.
 
-To stop a run on purpose, tell the agent to pause, or that you're about to go offline or restart Cursor. The [Pause safely playbook](../../skills/poteto-mode/playbooks/pause-safely.md) finishes or backs out of the current step, commits a work-in-progress checkpoint, and writes a resume note. A fresh chat picks the work up from that note through the Session pickup playbook. Saying "keep going" never triggers a pause.
+To stop a run on purpose, tell the agent to pause, or that you're about to go offline or restart Cursor. The [Pause safely playbook](../../skills/poteto-mode/playbooks/pause-safely.md) finishes or backs out of the current step, commits a work-in-progress checkpoint, and writes a resume note. A fresh chat picks the work up from that note through the Session pickup playbook. Saying "keep going" never triggers a pause. A usage limit does, and the run then waits until you call it again.
 
 ## What the loop does all night
 
@@ -45,18 +44,18 @@ To stop a run on purpose, tell the agent to pause, or that you're about to go of
 flowchart TD
     A[Write the charter] --> B[Decide the next item from the code]
     B --> C[A subagent builds and commits it]
-    C --> D{10 built, or nothing can start?}
+    C --> D{10 built, or no builder at work?}
     D -->|No| B
     D -->|Yes| E[A fresh subagent verifies the batch]
     E --> F{Finish condition met, nothing open?}
     F -->|No| B
     F -->|Yes| G[One red team round]
-    G --> H[Stop and archive loop/]
+    G --> H[Archive loop/ and open the PRs]
 ```
 
-The main agent reads the code and decides the work, and subagents build it. An item counts as landed only when a subagent that did not build it has checked it and it passed, and when everything it builds on has landed too. So work that builds on another item waits for that one, and everything else starts right away. An item that does not pass goes back to be fixed or checked again. After two tries, a fresh subagent works out whether the run can still finish it. An item that the run cannot finish, for example because your limits rule out a check it needs, is parked, and the reply names it.
+The main agent reads the code and decides the work, and subagents build it. An item counts as landed only when a subagent that did not build it has checked it and it passed, and when everything it builds on has landed too. Work that builds on another item starts once that one is built, and the finished items are checked together. An item that does not pass goes back to be fixed or checked again. After two tries, a fresh subagent works out whether the run can still finish it. An item that the run cannot finish, for example because your limits rule out a check it needs, is parked, and the reply names it.
 
-You are away, so the run decides what your words leave open and lists those decisions in the reply for you to overrule. It fixes what it broke or built wrong. A problem that was there before and is not part of the goal only goes into the reply. The work stays on a local branch, and the reply asks whether to open a PR, unless you asked for one. Every decision and every check gets a log row.
+You are away, so the run decides what your words leave open. It picks the choice that is easiest to undo and gives each decision a line in the reply for you to overrule. It fixes what it broke or built wrong. A problem that was there before and is not part of the goal is only written down. The run ends with an open PR for each feature and one for its log, and merges none of them unless you asked for that. A step that reaches other people or cannot be taken back, such as a deploy or a message, waits for you. Every decision and every check gets a log row.
 
 ## The morning audit
 
@@ -68,13 +67,13 @@ When you're back, ask for the run in review form:
 /show-me-your-work catch me up on what you did last night
 ```
 
-Before the skill hands back its summary, it spawns a reviewer on a different model family to read the trail and the transcript, and the reply has an Attention section listing what deserves your scrutiny, just before what you must do. Read that section first, then the log rows it points at. You're auditing decisions, not re-reading the whole night.
+Before the skill hands back its summary, it spawns a reviewer on a different model family to read the trail and the transcript. The reviewer's flags are the last rows of the log, each pointing at the rows that deserve your scrutiny. Read those first. You're auditing decisions, not re-reading the whole night.
 
 For a quick status instead of an audit, run [`/ketchup`](../../skills/ketchup/SKILL.md) in the chat that ran the work. It reads only, and tells you in plain words what changed since your last message, with the screenshots and small diagrams the work produced. Then it lists each call waiting on you, such as a merge, an approval, or a choice between options, with its pick, the evidence, and the risk, so you can decide from the reply alone.
 
 ## When the night holds a queue, not a task
 
-The contract above drives one task to one finish condition. Some nights hold more, a queue of independent changes or a whole program. Two playbooks and one skill scale the same trust up.
+The contract above drives one task to one finish condition. Some nights hold more, a queue of changes to prove one by one and merge, or a whole program. Two playbooks and one skill scale the same trust up.
 
 [Autopilot-full](../../skills/poteto-mode/playbooks/autopilot-full.md) runs a queue of independent PRs to merged. Each PR gets one owner agent that carries it from build through merge, and no owner merges on its own verdict. A swarm of fresh verifiers checks the owner's code-ready head. A later rebase or minor fix gets one fresh verifier, and only new behavior or a large new diff calls the full swarm again. Only a clean verdict on the patch that merges authorizes the merge:
 
