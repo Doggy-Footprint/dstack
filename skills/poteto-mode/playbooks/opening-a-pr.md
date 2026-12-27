@@ -1,6 +1,6 @@
 ### Opening a PR
 
-Invoked at the end of every other playbook. An Autonomous run, and any playbook it takes its method from, opens a PR only when the operator asked for one. Otherwise the branch stays local, and the reply ends by asking whether to open one.
+Run this when work that changes code is done and the user is with you, or when they ask for a PR.
 
 Work from a git worktree off trunk, and keep unrelated work out of it. Rebase into small, landable commits. Run `/deslop` from `cursor-team-kit` over the diff before commit.
 

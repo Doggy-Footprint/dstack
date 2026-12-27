@@ -2,23 +2,41 @@
 
 **You own the exit condition and the picture of the code. Define done, direct the work, and drive to done without stopping.**
 
+The operator is away, so you decide everything that can be undone.
+
+How the work itself is done comes from the playbook that fits the task, or from Phase B of the **figure-it-out** skill when the task is large or no playbook fits. How the run is recorded, checked and ended comes from here, and this playbook holds where the two differ.
+
 The run's state is the files in the `loop/` folder of the run's worktree, committed unless the repo's rules keep them out of its commits. Start from them, and go back to them after a compaction or in a new session.
 
-| File | Holds | Changes when |
+| File | Holds |
+|---|---|
+| `charter.md` | the operator's words: the goal, the exit condition as a checkable predicate, the scope and their limits. Kept separate from them, what you decided where their words do not settle something |
+| `queue.md` | the work for the charter's goal as items, each with its state and the items it uses |
+| `redteam.md` | faults that a user does not meet in ordinary use: extreme inputs, a failing disk or environment, load |
+| `log.tsv` | every decision and every check, via the **show-me-your-work** skill |
+
+| State of an item | It means | Written by |
 |---|---|---|
-| `charter.md` | the operator's words: the goal, the exit condition as a checkable predicate, what is in and out of scope. Apart from them, what you decided where they leave a gap | the operator says so, or you decide a gap |
-| `queue.md` | the work for the charter's goal, each item open, doing, built, landed, parked or dropped, with the items it waits for | you decide the work, or an item moves |
-| `redteam.md` | what ordinary use does not meet: extreme inputs, a failing disk or environment, load | anyone finds one |
-| `log.tsv` | every iteration, via the **show-me-your-work** skill | each iteration |
+| open | the product has to change for it | you |
+| doing | a builder has it | you |
+| built | it is committed, and waits for a check or for an item it uses to land | you |
+| landed | its check concluded Passed, and every item it uses has landed | the verifier |
+| parked | this run cannot get it to land, for example because an item it uses is parked, or because the operator's limits forbid a case | you |
+| dropped | the goal does not need it | you |
 
-1. Work in a worktree made for this run. If you are not in one, create it.
-2. Write the charter before any work. Where the operator's words leave a gap in what to build, now or later in the run, decide it by the narrower reading and list it in the reply. A decision never makes a case that Failed pass. Fix the product instead. Copy their limits word for word and add nothing to them, because the **agent-qa** skill says how to test under a limit such as "do not fill the disk". Whatever the operator says later goes into the charter before you act on it.
-3. You read the code and decide the work. Subagents build it and commit it. Cut each item so that its builder needs to read only the code of its own feature. An item that uses what another item builds starts only after that one has landed. When both change the same file, one builder can make them in order. Every other item starts without waiting.
-4. An item lands only when a fresh subagent has checked it with the **agent-qa** skill, its conclusion is Passed, the report is saved under `loop/qa/`, and every item it waits for has landed. A Passed item whose base has not landed stays built and is checked again with the base. Any other item goes back to open. Do not land it with its failures noted as known limits, because the operator takes a landed item as one that passed. One verifier checks every built item, gives each its own conclusion, and writes its new state in `queue.md`. Only a verifier writes landed, so its brief points to this step. Start it when 10 items are built, and as soon as no open item can start.
-5. The subagent that finds a problem does not fix it. A fresh subagent does, after the work the charter names, and before it only when that work cannot go on without the fix. A problem in what the run built is fixed, even when the charter does not mention it. A problem that was there before the run, and that the charter does not ask about, is not fixed. It goes into the reply.
-6. When an item stays Unconfirmed only because of cases that the operator's limits forbid, park it and name those cases in the reply, because another check cannot make it pass. When a case has no expected result, decide it as in step 2 and have the item checked again. When an item has missed Passed twice, a fresh subagent works out whether it can be solved and how. Parking it as failed is one of the options. An item that waits for a parked or dropped item is parked with it.
-7. Checkpoint before the first change, after every 10 landed items, and when no open work is left. A fresh subagent runs agent-qa as a bug hunt. Another audits the run: which work traces to nothing in the charter, whether the evidence of landed items shows what the log claims, and what went wrong more than once, with the one change to the project that would prevent it.
-8. Red team once, when the predicate is met, no open work is left and a checkpoint adds none. A fresh subagent attacks the product, with resources capped as in the **agent-qa** skill, and adds what it finds to `redteam.md`. A fresh subagent fixes that list in one round, and a verifier checks the fixes and that every case that passed before still passes. What is left goes into the reply.
-9. Stop when the red team round is done and the predicate still holds. Stop too when no open work is left and a parked item keeps the predicate from being met, and report the run as not finished. Move the files in `loop/` to `loop-log/<date>-<goal>/`.
+1. Work in a worktree made for this run.
+2. Write the charter before any work. Keep the operator's words as they wrote them, their limits above all, because a limit you reword can forbid a check that they allow. Where their words do not settle something, now or later in the run, take the reading that changes the product least and record it as your decision, so that they can overrule it. A decision says what the product should do. It never excuses a fault that someone found. Whatever they say later goes into the charter before you act on it.
+3. Before the first change, a fresh subagent runs the **agent-qa** skill as a bug hunt, so that you can tell later which faults were there before the run.
+4. Read the code and decide the items. Cut each one so that its builder needs to read only the code of its own feature.
+5. Subagents build the items and commit them, so that your context lasts for the whole run. One builder can take several items that change the same file, in the order they use each other. A builder waits for an item only when its work uses that item and another builder makes it. It starts as soon as every such item has landed, because a fault in one would send back all the work built on it.
+6. Start a verifier when 10 items are built, when an open item waits for a built one to land, or when items are built and no builder is at work. It is a fresh subagent that checks every built item with the **agent-qa** skill, gives each its own conclusion, saves the reports under `loop/qa/`, and writes landed where the table allows it. Nobody else writes landed, because the operator reads it as checked by someone who did not build it, so the verifier's brief points to this step.
+7. Give every item that did not land the state that fits it now. A Failed case always calls for a change in the product. A case that is Inconclusive because nobody said what it should show is yours to decide as in step 2, and then the item waits for another check. When an item has been checked twice without Passed, a fresh subagent works out whether this run can still get it to land, and how.
+8. Faults also turn up outside an item's own check, in a bug hunt or while someone builds. A fault from before the run is fixed as part of an item when the charter asks for it or the item cannot pass without it. Otherwise it is logged for the reply and left alone. A fault that the run caused is fixed by this run, even if the charter does not mention it. When a user can meet it in ordinary use, it becomes an open item, which waits until the work the charter names is done, unless that work cannot go on without the fix. Otherwise it goes into `redteam.md`.
+9. Checkpoint after every 10 landed items, and when no item is open, doing or built. A fresh subagent hunts for bugs again. Another audits the run for three things. Work that the goal does not need and that repairs no fault of this run is dropped, and taking its code out is an item. A landed item whose evidence does not show what the log claims goes back to built. What went wrong more than once goes into the reply, with the one change to the project that would prevent it, for the operator to decide.
+10. When no item is open, doing or built and the checkpoint adds none, look at the predicate.
+    - If it is met, red team the product now and only once. An earlier attack misses what changes after it, and every attack finds something more. A fresh subagent attacks it in the test environment that the **agent-qa** skill describes. Every fault that the run caused, among what it finds and what `redteam.md` holds, becomes an item now and goes through steps 5 to 7. The verifier of these items also runs again every case that passed before, and a fix that breaks such a case is repaired or taken back. When none of these items is open, doing or built any more, the run ends without another checkpoint, and what did not land goes into the reply.
+    - If a parked item keeps it from being met, stop, and report the run as not finished.
+    - If it is not met for another reason, decide the items that are missing and go on.
+11. At the end, finished or not, move the files in `loop/` to `loop-log/<date>-<goal>/`. The branch stays local, because the operator has not seen the work yet. Run **Opening a PR** if they asked for one. Otherwise end the reply by asking whether to open it.
 
-**Reply:** answer from the files, on stop and whenever the operator asks what happened. Lead with the final predicate state against the goal, then iterations run, what landed, what was parked or dropped and why. End with what needs the operator.
+**Reply:** answer from the files, on stop and whenever the operator asks what happened. Lead with the final predicate state against the goal, then what landed and after how many checks, what was parked or dropped and why, what you decided, and the faults that are still there. End with what needs the operator.

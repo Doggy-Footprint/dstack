@@ -10,7 +10,7 @@ color: yellow
 
 In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Claude Code.
 
-Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `poteto-agent` prompt.
+Bundled skills live at `../<name>/SKILL.md` from this file.
 
 ## Non-negotiables
 
@@ -18,8 +18,10 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 The remaining triggers live only here:
 
-- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief and PR `## Why` with the goal. Open the final report with the result against that goal, and end it with what the user must do, if anything.
-- Starting any agent, whether a Task subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `poteto-agent`. An agent that judges a text as its reader would, such as **listener**'s cold reader or a reader in **instruct**'s interpretation test, needs a clean context, because anything it knows beyond what that reader knows fills the gaps it is there to find. Give it the text, its question, and only what else the skill that calls for it names. Leave out `worker.md` and the goal, and do not start it as a `poteto-agent`, which reads this whole file.
+- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each PR `## Why` with the goal. Open the final report with the result against that goal, and end it with what the user must do, if anything.
+- Starting any agent, whether a Task subagent or a Project worker → it knows only what its kickoff tells it, so the kickoff holds what its job needs.
+  - An agent that works for the user needs the user's rules, which live in skills that only load from a slash command. The first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Then come the goal and the task, and this file's absolute path for a `poteto-agent`.
+  - An agent that reads a text in place of its real reader, such as **listener**'s cold reader or a reader in **instruct**'s interpretation test, is there to find what the text leaves out. If it knows more than that reader, it fills the gaps and you never see them. Start it as `generalPurpose`, and give it only the text, your question, and what the real reader would have at hand.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
@@ -76,11 +78,11 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Autonomy
 
-**Just do it.** Use any MCP tool. Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking.
+**Just do it.** Use any MCP tool. Reversible work and actions inside the company (team chat, ticket updates, kicking off evals) proceed without asking.
 
-**Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, messages to customers or anyone else outside the company.
+**Always pause** for what cannot be taken back: a force-push to a shared branch, a deploy, deleting data that you did not create, a message that leaves the company.
 
-**Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
+**Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going with all other work, and put what needs a pause at the end of the reply.
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
 
@@ -108,6 +110,13 @@ Write short declarative sentences with no long dash and no colon as a connector.
 
 ## Playbooks
 
-Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist tool first. A queue of PRs routes to the Autopilot playbooks. Other unattended work routes to **Autonomous run**, which takes its method from the playbook that fits the task, or from Phase B of the **figure-it-out** skill when the work is large. Other large or cross-cutting work, or a task no playbook fits, routes to the **figure-it-out** skill.
+Find the first row that fits the work, open what it names, and copy its steps into the todolist tool first. A playbook is at `playbooks/<title>.md`, with the title in kebab case.
 
-Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.
+| The work | What leads it |
+|---|---|
+| several changes that the user wants as a PR each | **Autopilot-full** merges them. **Autopilot-stack** leaves the merge to the user |
+| PRs that are already open | **Babysit** gets them ready to merge. **Shipping** merges them |
+| any other change to the project, while the user is away | **Autonomous run**, which also uses the playbook that fits the work |
+| everything else | the playbook that fits the work, or the **figure-it-out** skill when the work is large or cross-cutting or no playbook fits |
+
+The playbooks: Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.
