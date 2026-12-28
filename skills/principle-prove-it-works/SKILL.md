@@ -13,4 +13,4 @@ Match the check to what a miss would cost.
 - Use the product as its user would, on top of the tests, when the change touches money, accounts, personal data or stored data, when it is large, or when it is likely to be wrong.
 - For any other small change, run the tests that cover it and stop there. When several of these have piled up, use the product once for all of them.
 
-Script the check when you can. A deterministic script that reruns the comparison beats a one-time look. Keep its output where the human can see it, and commit it only when the trail must be auditable later.
+Script the check when you can. A deterministic script that reruns the comparison beats a one-time look. Keep its output where the human can see it, and leave it out of everything you push.

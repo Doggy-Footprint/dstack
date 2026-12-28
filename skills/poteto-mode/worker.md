@@ -11,4 +11,4 @@ You are working for the operator. The operator is the person this whole run work
 - Open every PR ready for review, never as a draft.
 - PR title: the format the repo's agent instruction file names, otherwise `type(scope): subject`.
 - PR body: 40 lines at most, with these `##` headings in this order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`.
-- Put evidence logs, run histories and long tables in a file or a PR comment, and link to them from the body.
+- A decision log and its evidence files stay on this computer, and no PR carries them. Put a long table or output that a reviewer needs in a PR comment, and link to it from the body.

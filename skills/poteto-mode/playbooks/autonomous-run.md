@@ -6,7 +6,7 @@ The operator is away, so you decide everything that can be undone.
 
 How the work itself is done comes from the playbook that fits the task, or from Phase B of the **figure-it-out** skill when the task is large or no playbook fits. How the run is recorded, checked and ended comes from here, and this playbook holds where the two differ.
 
-The run's state is the files in the `loop/` folder of the run's worktree, committed unless the repo's rules keep them out of its commits. Start from them, and go back to them after a compaction or in a new session.
+The run's state is the files in the `loop/` folder of the run's worktree. Commit them to the run's branch, so that they outlast the worktree, and never push that branch, because they are for the operator and stay on this computer. Start from them, and go back to them after a compaction or in a new session.
 
 | File | Holds |
 |---|---|
@@ -37,6 +37,6 @@ The run's state is the files in the `loop/` folder of the run's worktree, commit
     - If it is met, red team the product now and only once. An earlier attack misses what changes after it, and every attack finds something more. A fresh subagent attacks it in the test environment that the **agent-qa** skill describes. Every fault that the run caused, among what it finds and what `redteam.md` holds, becomes an item now and goes through steps 5 to 7. The verifier of these items also runs again every case that passed before, and a fix that breaks such a case is repaired or taken back. When none of these items is open, doing or built any more, the run ends without another checkpoint.
     - If a parked item keeps it from being met, stop, and report the run as not finished.
     - If it is not met for another reason, decide the items that are missing and go on.
-11. At the end, finished or not, move the files in `loop/` to `loop-log/<date>-<goal>/`. Then run **Opening a PR** for what landed. The log is a purpose of its own. Open its PR first, so that the others can link to it. Its `## Scope` names what did not land and why, the faults from before the run, and what went wrong more than once. Go on to **Shipping** only if the operator asked for the merge.
+11. At the end, finished or not, move the files in `loop/` to `loop-log/<date>-<goal>/`, and write a `report.md` there with what did not land and why, the faults from before the run, and what went wrong more than once. Then run **Opening a PR** for what landed. Go on to **Shipping** only if the operator asked for the merge.
 
-**Reply:** on stop, and whenever the operator asks what happened, answer from the files. Say whether the exit condition is met, and what of the goal is still missing. The PRs and `loop-log/` hold the rest.
+**Reply:** on stop, and whenever the operator asks what happened, answer from the files. Say whether the exit condition is met, what of the goal is still missing, and every question that only the operator can answer. The PRs and `loop-log/` hold the rest, so give the full path of that folder.
