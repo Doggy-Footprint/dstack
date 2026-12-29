@@ -133,7 +133,7 @@ A counterexample in model terms convinces you. The PM or designer who owns the b
 /poteto-mode open the pr. small ordered commits, evidence in the description.
 ```
 
-The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) gives each feature, each restructuring and each fix of an older bug its own PR. It works from a worktree, rebases the work into small landable commits, cleans the diff, writes a one-minute briefing as the body, and opens each PR ready. A PR stacks only on one whose code it needs.
+The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) gives each feature, each restructuring and each fix of an older bug its own PR. It rebases the work into small landable commits, cleans the diff, writes a one-minute briefing as the body, and opens each PR ready. A PR stacks only on one whose code it needs.
 
 ## Drive the PR to merge-ready with Babysit
 

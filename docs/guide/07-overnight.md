@@ -57,11 +57,11 @@ flowchart TD
 
 The main agent reads the code and decides the work, and subagents build it. An item counts as landed only when a subagent that did not build it has checked it and it passed, and when everything it builds on has landed too. Work that builds on another item starts once that one is built, and the finished items are checked together. An item that does not pass goes back to be fixed or checked again. After two tries, a fresh subagent works out whether the run can still finish it. An item that the run cannot finish, for example because your limits rule out a check it needs, is parked, and the reply names it.
 
-You are away, so the run decides what your words leave open. It picks the choice that is easiest to undo and gives each decision a line in the reply for you to overrule. It fixes what it broke or built wrong. A problem that was there before and is not part of the goal is only written down, unless it does serious harm, such as losing data. Then the run fixes it in a PR of its own. The run ends with an open PR for each feature, and merges none of them unless you asked for that. Its log stays on your computer, and the reply says where. A step that reaches other people or cannot be taken back, such as a deploy or a message, waits for you unless you asked for it. Every decision and every check gets a log row.
+You are away, so the run decides what your words leave open. It picks the choice that is easiest to undo and gives each decision a line in the reply for you to overrule. It fixes what it broke or built wrong. It also fixes an older problem, in a PR of its own, when that problem is in the code the run changes or does serious harm, such as losing data. Any other older problem is only written down. The run ends with an open PR for each feature, and merges none of them unless you asked for that. Its log stays on your computer, and the reply says where. A step that reaches other people or cannot be taken back, such as a deploy or a message, waits for you unless you asked for it. Every decision and every check gets a log row.
 
 ## The morning audit
 
-[`/show-me-your-work`](../../skills/show-me-your-work/SKILL.md) is what makes the run reviewable. Each row records the time, phase, decision, reason, an evidence pointer, and the result, in a TSV. An Autonomous run keeps it at `loop/log.tsv` and moves it to `loop-log/` when it stops. Other work keeps it at `decisions.tsv` (or `.audit/<task-slug>.tsv` when several runs share a directory). No PR carries either of them.
+[`/show-me-your-work`](../../skills/show-me-your-work/SKILL.md) is what makes the run reviewable. Each row records the time, phase, decision, reason, an evidence pointer, and the result, in a TSV. An Autonomous run keeps it at `loop/log.tsv` and moves it to `loop-log/` when the goal is met. Other work keeps it at `decisions.tsv` (or `.audit/<task-slug>.tsv` when several runs share a directory). No PR carries either of them.
 
 When you're back, ask for the run in review form:
 
@@ -77,7 +77,7 @@ For a quick status instead of an audit, run [`/ketchup`](../../skills/ketchup/SK
 
 The contract above drives one task to one finish condition. Some nights hold more, a queue of changes to prove one by one and merge, or a whole program. Two playbooks and one skill scale the same trust up. The two playbooks start only when you say "autopilot".
 
-[Autopilot-full](../../skills/poteto-mode/playbooks/autopilot-full.md) runs a queue of independent PRs to merged. Each PR gets one owner agent that carries it from build through merge, and no owner merges on its own verdict. A swarm of fresh verifiers checks the owner's code-ready head. A later rebase or minor fix gets one fresh verifier, and only new behavior or a large new diff calls the full swarm again. Only a clean verdict on the patch that merges authorizes the merge:
+[Autopilot-full](../../skills/poteto-mode/playbooks/autopilot-full.md) runs a queue of independent PRs to merged. Each PR gets one owner agent that carries it from build through merge, and no owner merges on its own verdict. A swarm of fresh verifiers checks the owner's code-ready head. A later fix, or a rebase that changes the patch, gets one fresh verifier, and only new behavior or a large new diff calls the full swarm again. Only a clean verdict on the patch that merges authorizes the merge:
 
 ```text
 /poteto-mode full autopilot on this queue. each item is independent. i want them merged by morning.
@@ -97,7 +97,7 @@ A whole program, such as a migration across many packages, has no playbook of it
 
 ## Run many projects in parallel
 
-A [Cursor Project](https://cursor.com/blog/projects) gives one coordinator agent a persistent thread. The coordinator doesn't write code. It directs subagents, which run in the cloud by default, so the work continues when your laptop is closed. Start your prompts to the coordinator with `/poteto-mode`, and the subagents it spawns follow the playbooks. Each agent it starts reads [`worker.md`](../../skills/poteto-mode/worker.md) first, so workers hold to the kickoff's bar, decide reversible calls instead of asking you, and open PRs ready for review.
+A [Cursor Project](https://cursor.com/blog/projects) gives one coordinator agent a persistent thread. The coordinator doesn't write code. It directs subagents, which run in the cloud by default, so the work continues when your laptop is closed. Start your prompts to the coordinator with `/poteto-mode`, and the subagents it spawns follow the playbooks. Each agent it starts reads [`worker.md`](../../skills/poteto-mode/worker.md) first, so workers hold to the kickoff's bar, decide reversible calls instead of asking you, and open a PR only when the coordinator hands them that step.
 
 A few habits help:
 

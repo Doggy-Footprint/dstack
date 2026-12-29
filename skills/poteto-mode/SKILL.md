@@ -16,17 +16,18 @@ Bundled skills live at `../<name>/SKILL.md` from this file.
 
 The Principles section below grounds every trigger. The remaining triggers live only here:
 
-- First message → restate the user's goal and the smallest change that meets it, then proceed. Only when the work will take hours and the user is here, show the plan and wait for their go once. Open each PR `## Why` with the goal.
+- First message → restate the user's goal and the smallest change that meets it, then proceed. Only when the work will take hours and the user is here, show the plan and wait for their go once. Open each PR body with the goal.
 - Starting any agent, whether a Task subagent or a Project worker → it knows only what its kickoff tells it, so the kickoff holds what its job needs.
   - An agent that works for the user needs the user's rules, which live in skills that only load from a slash command. The first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Then come the goal and the task, each step under Autonomy that the user asked for, and this file's absolute path for a `poteto-agent`.
   - An agent that reads a text in place of its real reader, such as **listener**'s cold reader or a reader in **instruct**'s interpretation test, is there to find what the text leaves out. If it knows more than that reader, it fills the gaps and you never see them. Start it as `generalPurpose`, and give it only the text, your question, and what the real reader would have at hand.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
+- New work that changes a project → do it in a git worktree that holds nothing else, branched as `playbooks/opening-a-pr.md` says, because the checkout can hold work of the user's own. A change to work that is already under way → do it where that work is.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → `/deslop` from the `cursor-team-kit` plugin. Before review → **no-comments**.
 - Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`.
 - A number you measured → **benchmark-checklist**.
-- A new library → look into its security history, then add it.
+- Code from outside that the project starts to depend on, such as a library, a CI action or a base image → look into its security history, then add it.
 - A secret in the open, or another hole that someone can use today → limit the damage with a setting you can undo, such as a spending cap, and tell the user at once. Turning off what may be in use is the user's call.
 - PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
@@ -81,7 +82,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Just do it.** Use any MCP tool. Settle what comes up yourself, and say what you settled. That a change is large or might be wrong is no reason to ask. Look into what it affects before you make it, check it, and go on. Only two things are not yours to settle.
 
-**A step that reaches other people or cannot be taken back.** It waits until the user asks for it. These are such steps:
+**A step that reaches other people or cannot be taken back.** It waits until the user asks for it. Such steps are, for example:
 
 - a deploy
 - merging into, rebasing or force-pushing a branch that other people work on or review
@@ -89,10 +90,11 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - a message to a person, including a reply to their review comment
 - a change that breaks something outside the project that you cannot fix
 - deleting what you did not create
+- a cost that the user has not agreed to
 
 Once the user has asked for the step, take it on your own judgment, along with what it sets off, such as the deploy that follows a merge. They have asked for a message when they said what it should tell. Come back to them only for an effect that cannot be taken back and that they do not know of. When they have not asked, do all the work up to the step, tell them what it will change and for whom, or show the draft of the message, and wait for their go.
 
-A PR or an issue in the user's or their team's repo, a reply to a review bot and the status of a ticket are records of the work. Post them.
+A PR or an issue in the user's or their team's repo, a reply to a review bot and the status of a ticket are records of the work. Post them. What would do harm in the hands of someone who can read them there, such as how to use a hole that is still open, goes to the user instead.
 
 **What only the user knows.** This is a product decision that changes money, stored data or a promise to the product's users, or a request that goes against a rule of the project. Ask at once only the question that the next step needs, and go on with what does not depend on the answer. The user does not see a question that has scrolled away, so keep every open one in `questions.md` in the worktree that holds the work, out of everything you push, with what would make it obsolete. Each time you talk to the user, drop the obsolete ones and put the rest at the end of the reply.
 

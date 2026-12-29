@@ -34,7 +34,7 @@ You might be wondering what happens if you use Auto. Set a role to `inherit-pare
 Your model rule applies to every repo you open. A repo can differ in two ways with no change to the plugin.
 
 - **Models.** Put a rule file with the same name in the repo's own rules folder, with one line for each role that differs. In that repo, those lines win over your own rule. A role the file leaves out keeps its line from your own rule. `/setup-pstack` writes only your own rule, so write this file by hand.
-- **Conventions.** State them in the repo's agent instruction file. When it names the trunk branch and a title format for commits and PRs, the Opening a PR playbook uses them in place of its own.
+- **Conventions.** State them in the repo's agent instruction file, its contributing guide or its PR template. When they name the trunk branch, a title format for commits and PRs, or the shape of a PR body, the Opening a PR playbook uses them in place of its own.
 
 Commit both files and the settings reach everyone who works in the repo.
 
