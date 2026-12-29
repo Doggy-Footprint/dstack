@@ -8,7 +8,7 @@ Check the claim against the code first. What you can show decides the class, not
 
 - `fix`: You confirmed a correctness, security, privacy, data loss, auth, billing, migration, idempotency, race, or shipped-behavior issue, or a broken rule of the project, and it has one clear fix. Fix it in the lowest owning PR, then reply with the commit SHA and resolve the thread. Lead your report with any security, privacy, auth, billing, or data fix, because the user has not seen that code change.
 - `dismiss`: The current code or context proves that the concern needs no code change, or it is a matter of taste that no rule of the project settles. The patterns below are the usual cases. Reply with a short reason and resolve the thread.
-- `ask`: You can neither confirm nor disprove it, or fixing it means deciding how the product behaves. Ask the user instead of guessing.
+- `ask`: You can neither confirm nor disprove it, or fixing it takes a decision that only the user can make, as the Autonomy section of the **poteto-mode** skill describes it. Ask the user instead of guessing.
 
 When in doubt, ask. Skipping a noisy code-quality comment is cheap; skipping a real data or security bug is not.
 

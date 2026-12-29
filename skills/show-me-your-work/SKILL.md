@@ -45,7 +45,7 @@ A run is one agent conversation, including its later turns and any summary of it
 
 ## Where it lives
 
-The log is for the user and stays on their computer. Keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of everything you push.
+The log is for the user and stays on their computer. Keep it at `decisions.tsv` in the worktree that holds the work, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of everything you push.
 
 ## Rules
 

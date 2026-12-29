@@ -41,6 +41,7 @@ A prompt states the intent and the check for done. The playbook supplies the ste
 - Write done as checks every iteration can run.
 - Ask for a fresh worktree off a named base.
 - Settle what only you know, such as what happens to a deleted user's data. Otherwise the agent takes the choice that is easiest to undo.
+- Ask for a merge, a deploy or a message now if it should happen before you're back. Otherwise it waits for you.
 - Ask for a decision log to audit later.
 - Give an exit: "if you're truly stuck after a few hours, stop and write up why".
 

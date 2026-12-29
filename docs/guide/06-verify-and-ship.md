@@ -14,9 +14,9 @@ Put what done means in the first prompt, in whatever words fit:
 /poteto-mode add json output to this command. text output stays byte-identical, the json parses, both run against the sample project. show me the evidence.
 ```
 
-Now the agent has three checks it can run, not a mood to satisfy. When the reply comes back, it should carry the exact commands and outputs. If a check couldn't run, a good reply says "inconclusive". A confident reply without evidence is a warning sign.
+Now the agent has three checks it can run, not a mood to satisfy. The reply stays short and says how the agent knows that each check passed. The commands and their output are in the PR, or in the file that the reply names. If a check couldn't run, a good reply says "inconclusive". A claim with no evidence in either place is a warning sign.
 
-Match the check to the change:
+A small change that touches no money, accounts, personal data or stored data gets the tests that cover it. The agent opens the product once for all of them when several have piled up, and before they are deployed. For the rest, match the check to the change:
 
 - A CLI change runs the real command.
 - A UI change walks the changed flow in the running app. When it must match a reference pixel for pixel, the [Visual parity playbook](../../skills/poteto-mode/playbooks/visual-parity.md) diffs screenshots against a frozen baseline instead of judging by eye.
@@ -143,7 +143,7 @@ An open PR starts collecting blockers immediately. Checks fail, reviewers commen
 /poteto-mode babysit this pr. get it green.
 ```
 
-Babysit watches the PR, with a bundled watcher on GitHub or the Origin CLI when it's available, and takes blockers in order: conflicts, then review threads, then CI. It brings a stale branch up to date by itself, unless someone else works on the branch or reviews it. Then it tells you what a rebase and what a merge would do to them, and you choose. The comment triage is skeptical, because humans and bots file real catches and noise in the same list. A real finding gets a fix, and noise gets dismissed with the disproof. The reply to a bot goes on the thread, and the reply to a person comes to you as a draft first. When all you want is status, ask smaller and Babysit answers without starting the loop:
+Babysit watches the PR, with a bundled watcher on GitHub or the Origin CLI when it's available, and takes blockers in order: conflicts, then review threads, then CI. It brings a stale branch up to date by itself, unless someone else works on the branch or reviews it. Then it tells you what a rebase and what a merge would do to them, and you choose. If you already asked for the PR to be merged, it merges trunk in without asking. The comment triage is skeptical, because humans and bots file real catches and noise in the same list. A real finding gets a fix, and noise gets dismissed with the disproof. The reply to a bot goes on the thread, and the reply to a person comes to you as a draft first. When all you want is status, ask smaller and Babysit answers without starting the loop:
 
 ```text
 /poteto-mode check on pr 123. anything outstanding?
@@ -159,6 +159,6 @@ Green is not the same as safe. When you're ready to land, say so. Asking to merg
 /poteto-mode land the stack.
 ```
 
-The [Shipping playbook](../../skills/poteto-mode/playbooks/shipping.md) verifies each PR independently before it arms anything. One fresh agent per PR proves the behavior live, and the agent that judges a change is never the one that wrote it. Then Shipping lands only the contiguous verified run from the bottom, one PR at a time through GitHub by default or Origin when its CLI is available, and reports the first PR that breaks the chain. When other people work on the branch it lands on, it shows you what will land and waits for your go. A verified PR sitting above an unverified one waits, because merging it would pull the gap in underneath.
+The [Shipping playbook](../../skills/poteto-mode/playbooks/shipping.md) verifies each PR independently before it arms anything. One fresh agent per PR proves the behavior live, and the agent that judges a change is never the one that wrote it. Then Shipping lands only the contiguous verified run from the bottom, one PR at a time through GitHub by default or Origin when its CLI is available, and reports the first PR that breaks the chain. Asking for the merge is your go, also when other people work on the branch it lands on or when the merge sets off a deploy. It comes back to you only when landing would do something that can't be undone and that you don't know about. A verified PR sitting above an unverified one waits, because merging it would pull the gap in underneath.
 
 Next: [Run work while you sleep](./07-overnight.md).
