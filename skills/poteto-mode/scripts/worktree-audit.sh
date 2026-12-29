@@ -69,9 +69,14 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
 fi
 [ -s "$prs" ] || echo "[]" > "$prs"
 
-# Transcripts dir: ~/.cursor/projects/<slugified-repo-path>/agent-transcripts.
-slug=$(printf '%s' "$main_wt" | sed 's#^/##; s#/#-#g')
-transcripts="$HOME/.cursor/projects/$slug/agent-transcripts"
+# Transcripts of chats that started in the main worktree. Cursor keeps them in
+# ~/.cursor/projects/<slug>/agent-transcripts, and Claude Code in
+# ~/.claude/projects/<slug>, with a slug of its own.
+claude_dir() { printf '%s/.claude/projects/%s' "$HOME" "$(printf '%s' "$1" | sed 's/[^a-zA-Z0-9]/-/g')"; }
+transcripts=()
+for d in "$HOME/.cursor/projects/$(printf '%s' "$main_wt" | sed 's#^/##; s#/#-#g')/agent-transcripts" "$(claude_dir "$main_wt")"; do
+	[ -d "$d" ] && transcripts+=("$d")
+done
 now=$(date +%s)
 
 echo "# base: $base"
@@ -108,15 +113,16 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 		'.[] | select(.head==$b) | "#\(.number)/\(.state)"' "$prs" 2>/dev/null | head -1)
 	[ -z "$pr" ] && pr="-"
 
-	# Most recent chat whose transcript operated in this worktree. Match path
-	# followed by "/" or a quote so glint-482 does not match glint-482-r37.
+	# Most recent chat that started in this worktree, which Claude Code files
+	# under the worktree's own path, or whose transcript operated in it. Match
+	# path followed by "/" or a quote so glint-482 does not match glint-482-r37.
 	last="-"; last_ts=0
-	if [ -d "$transcripts" ]; then
-		f=$(rg -l -e "${wt}/" -e "${wt}\"" "$transcripts" 2>/dev/null \
-			| xargs stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
-		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
-			last=$(fmt_day "$last_ts" 2>/dev/null); fi
-	fi
+	f=$({
+		find "$(claude_dir "$wt")" -name '*.jsonl' -print0 2>/dev/null
+		[ ${#transcripts[@]} -gt 0 ] && rg -l0 -e "${wt}/" -e "${wt}\"" "${transcripts[@]}" 2>/dev/null
+	} | xargs -0 stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
+	if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
+		last=$(fmt_day "$last_ts" 2>/dev/null); fi
 	recent=$([ "$last_ts" -gt 0 ] 2>/dev/null && [ $(( (now - last_ts) / 86400 )) -le 4 ] && echo yes || echo no)
 
 	case "$dirty" in wip:*) bucket=hold-wip ;; *)
