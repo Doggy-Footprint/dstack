@@ -1,6 +1,6 @@
 ---
 name: show-me-your-work
-description: "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). It stays on the user's computer. Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away."
+description: "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away."
 disable-model-invocation: true
 ---
 
@@ -45,7 +45,7 @@ A run is one agent conversation, including its later turns and any summary of it
 
 ## Where it lives
 
-The log is for the user and stays on their computer. Keep it at `decisions.tsv` in the worktree that holds the work, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of everything you push.
+Never push or post the log. Keep it at `decisions.tsv` in the worktree that holds the work, or `.audit/<task-slug>.tsv` when several efforts run at once. Before that worktree or its machine is deleted, move the log and its evidence files to where the user can still open them.
 
 ## Rules
 

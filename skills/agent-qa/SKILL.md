@@ -104,8 +104,8 @@ A case may break or use up only what was made for the test. The user's data, the
 
 - Use a test-only place (emulator, temporary folder, test database) and data created for the test.
 - When a case can use up something, such as disk, memory, CPU, processes, network or a paid quota, give it a small share of its own: a small disk image, a container with limits, `ulimit`, a local stand-in for the service. Check that the cap holds right before the run. Stop everything the case started before you remove the cap.
-- When you cannot make such an environment, the case is Not run.
-- A limit that the user set, such as "do not fill the disk", protects what is theirs. A case that stays inside its own share does not touch that, so it still runs.
+- A limit that the user set, such as "do not fill the disk", stops a case that would touch even a little of what the limit protects. A case that breaks or uses up only what was made for the test touches none of that, so it runs. When a limit is about testing itself, or you cannot tell what it protects, follow its words.
+- When no environment meets these rules, the case is Not run.
 - Delete what a case made as soon as its evidence is saved, because many small leftovers use up the disk too. Keep only what a later call for the same task would have to build again, such as the version from before the change, and name it in the report, so that whoever ends the task deletes it.
 
 ## Step 5. Assign verdicts
@@ -119,9 +119,9 @@ A case may break or use up only what was made for the test. The user's data, the
 | Not run | The steps could not be carried out, or nothing could observe them. Give the reason |
 
 - **New behavior** is never Pre-existing, because the old build has no such steps. When a command that the plan adds fails because of old code behind it, it is a Fail. The user meets that failure for the first time in this change.
-- **Intermittent**: if the observation differs from the expected result even once on the same target, the verdict is Fail. If a rerun passes, keep Fail and note "intermittent".
+- **Intermittent**: when even one of several identical runs fails, the verdict is Fail. Note "intermittent".
 - **Inconclusive** applies in three situations only. The steps ran, but the moment to observe was missed, such as two actions that never overlapped. The check turned out to be unable to fail. The expected result is open. For the first two, keep evidence of what blocked the check.
-- **Changing a check**: do not change a check after a failure in order to make it pass. If the steps or the observation method did not measure what the expected result says, you may fix them. Then show again, as in step 4, that the fixed check can fail, take the verdict from the fixed check, and state the fix in the report. Change an expected result only when you find a higher-ranked basis, and report it together with the verdict from before the change.
+- **Changing a check**: do not change a check after a failure in order to make it pass. When you can show that the environment, the steps or the observation method kept the check from measuring what the expected result says, fix that. Then show again, as in step 4, that the fixed check can fail, take the verdict from the fixed check, and state the fix in the report. Change an expected result only when you find a higher-ranked basis, and report it together with the verdict from before the change.
 - **Outside the cases**: if you see a defect outside the cases, add it as a case and run it. Record anything you inferred from reading code but could not reproduce by running as a **Suspicion**, separately.
 
 ## Step 6. Report
@@ -137,12 +137,10 @@ Write the report in this order.
 7. Passed cases
 8. Open questions
 
-The conclusion tells the caller whether this change does what the plan asks and breaks nothing.
+The conclusion tells the caller whether this change does what the plan asks and breaks nothing. It is the first of these that applies.
 
 - **Failed**: a case is a Fail.
-- **Unconfirmed**: no case is a Fail, but something under "Not verified" or "Suspicions" can still be settled, by deciding an expected result or by running it here or elsewhere.
-- **Passed**: no case is a Fail, and nothing is left that can be settled. A risk that no environment can test, such as a power loss in the middle of a save, stays under "Not verified" for the caller to know, and the conclusion is still Passed.
-
-Whether to proceed on "Unconfirmed" is the caller's decision.
+- **Passed**: passed cases show everything that the plan adds or changes, and nothing under "Not verified" or "Suspicions" can still be settled within the user's limits, by a decision or by a run somewhere. What cannot be settled, such as a power loss in the middle of a save, stays there for the caller to know.
+- **Unconfirmed**: every other result. The caller decides whether to proceed.
 
 Give counts only with all verdicts together. Do not use "done" or "no problems" beyond what the passed cases cover.

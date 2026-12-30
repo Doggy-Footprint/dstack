@@ -8,6 +8,6 @@ A PR that needs the code of another open PR takes that PR's branch as its base. 
 
 Title and body take the format that the repo sets, for example in its agent instruction file, its contributing guide or its PR template. The rest of this paragraph fills what it leaves open. Title: `type(scope): subject`, naming a real symbol when one carries the change. Body: a one-minute briefing under 40 lines with these `##` headings in order, dropping empty ones: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs` (only rejected alternatives a reviewer would otherwise ask about), `## Blast Radius`, `## Verification`.
 
-A decision log and its evidence files stay on the user's computer. No PR carries them, so the body says what a reviewer needs from them. A long table or output that the reviewer needs goes in a PR comment that the body links to.
+Never push or post a decision log. Never push a file saved only as evidence. The body says what a reviewer needs from them, and links to a PR comment for a long table or output.
 
 Open PRs ready, through the run's PR tool with `draft: false`. Without one, use `gh pr create` without `--draft`, or `origin pr create --status open` when Origin's CLI resolves the repository. Opening a PR does not start a babysit.
