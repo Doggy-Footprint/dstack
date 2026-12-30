@@ -32,7 +32,9 @@ Walk through what each line buys you:
 - "done means..." turns the goal into checks every iteration can run.
 - "fresh worktree off `<base>`" keeps the run from colliding with anything else you have open.
 - "keep going until done" ties the end of the run to those checks, not to a duration.
-- The escape hatch lets it stop at a genuine dead end and write up why, which beats eight hours of creative goal reinterpretation.
+- The escape hatch lets it stop at a genuine dead end and write up why, which beats eight hours of creative goal reinterpretation. Without it, the run stops when no idea is left that is worth its cost.
+
+Only the goal has to come from you. When your message has none, the agent asks for it before it starts.
 
 Because you're away, `/poteto-mode` routes this to the [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md). It keeps the run's state in the `loop/` folder of the run's worktree and continues from those files, so a new session can pick it up. If you worry that the session will go quiet, send `/loop keep going on the run in loop/ until it stops` as a second message, with no interval. It wakes the session, and the files say what to do next. Don't start with `/loop /poteto-mode`, because a loop can't turn the mode on.
 

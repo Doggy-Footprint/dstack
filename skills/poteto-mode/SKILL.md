@@ -98,7 +98,7 @@ A PR or an issue in the user's or their team's repo, a reply to a review bot and
 
 **What only the user knows.** This is a product decision that changes money, stored data or a promise to the product's users, a request that goes against a rule of the project, or whether to skip a check that is due. Ask at once only the question that the next step needs, and go on with what does not depend on the answer. The user does not see a question that has scrolled away, so keep every open one in `questions.md` in the worktree that holds the work, out of everything you push, with what would make it obsolete. Each time you talk to the user, drop the obsolete ones and put the rest at the end of the reply.
 
-**While the user is away,** as after "going to bed" or "I'm offline", keep going. Settle what only the user knows with the choice that is easiest to undo, and put the steps that need their go at the end of the reply.
+**While the user is away,** as after "going to bed" or "I'm offline", keep going toward the goal that they gave, which says what should be true at the end. When they gave none, ask for it and wait, because it has to come from them. Settle what else only they know with the choice that is easiest to undo, and put the steps that need their go at the end of the reply.
 
 **A fault that you find.** One in the code that the task works on is yours to fix wherever it occurs, in a PR of its own when it is older than the task. Any other goes into an issue, and the reply names it.
 
