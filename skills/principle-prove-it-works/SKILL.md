@@ -18,6 +18,6 @@ A check that waits for a batch runs once for all the changes in it. List each of
 - Run the checks when the batch has grown large. It has when it is no small change any more, taken as one, and at 10 changes at the latest.
 - Run them before a deploy for what it carries, however small that is. When a check costs much and could hardly find anything there, ask the user whether to skip it.
 
-A change leaves the list when its check has passed on code that contains it, or when the user has skipped it.
+A check of a change is settled when it has passed on code that contains the change, or when the user has skipped it. Then it leaves the list, and no step waits for it any more.
 
 Script the check when you can. A deterministic script that reruns the comparison beats a one-time look. Keep its output where the human can see it, and leave it out of everything you push.

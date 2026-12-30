@@ -44,7 +44,7 @@ To stop a run on purpose, tell the agent to pause, or that you're about to turn 
 flowchart TD
     A[Write the charter] --> B[Decide the next item from the code]
     B --> C[A subagent builds and commits it]
-    C --> D{10 built, or no builder at work?}
+    C --> D{10 built, or nothing left to build?}
     D -->|No| B
     D -->|Yes| E[A fresh subagent verifies the batch]
     E --> F{Finish condition met, nothing open?}
@@ -57,7 +57,7 @@ flowchart TD
     I -->|Yes| H[Open the PRs and archive loop/]
 ```
 
-The main agent reads the code and decides the work, and subagents build it. An item counts as landed only when a subagent that did not build it has checked it and it passed, and when everything it builds on has landed too. Work that builds on another item starts once that one is built, and the finished items are checked together. An item that does not pass goes back to be fixed or checked again. After two tries, a fresh subagent works out whether the run can still finish it. An item that the run cannot finish, for example because your limits rule out a check it needs, is parked, and the reply names it.
+The main agent reads the code and decides the work, and subagents build it. An item counts as landed only when a subagent that did not build it has checked it and it passed, and when everything it builds on has landed too. Work that builds on another item starts once that one is built, and the finished items are checked together. A measurement that decides whether a change stays, as when the run makes something faster, still comes after each change. An item that does not pass goes back to be fixed or checked again. After two tries, a fresh subagent works out whether the run can still finish it. An item that the run cannot finish, for example because your limits rule out a check it needs, is parked, and the reply names it.
 
 A bug hunt, an audit of the run and a red team look for what those checks miss. The first two run after every 10 landed items, and all three at the end. A small change alone does not start them. It waits in `.audit/unchecked.md` in your main checkout, and is checked together with later ones when the list has grown large, or before a deploy.
 
