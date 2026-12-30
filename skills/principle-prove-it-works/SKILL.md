@@ -1,6 +1,6 @@
 ---
 name: principle-prove-it-works
-description: "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
+description: "Apply after completing a task, before declaring done, and before a deploy. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,14 @@ Check the real thing directly: run the feature, run the tests that cover it, rea
 
 Match the check to what a miss would cost.
 
-- Use the product as its user would, on top of the tests, when the change fixes a bug, when it touches money, accounts, personal data or stored data, when it is large, or when it is likely to be wrong.
-- For any other small change, run the cheapest check that would fail if the change were wrong, which is usually the tests that cover it, and stop there. Use the product once for all of them when several have piled up, and before they are deployed.
+- Use the product as its user would, on top of the tests, when the change fixes a bug, when a mistake in it would cost much, as with money, accounts, personal data or stored data, when it is large, or when it is likely to be wrong.
+- For any other small change, run the cheapest check that would fail if the change were wrong, which is usually the tests that cover it. Using the product waits for a batch.
+
+A check that waits for a batch runs once for all the changes in it. List each of them in `.audit/unchecked.md` in the project's main checkout, with its PR, or its commit when it has none, and the check that it waits for, in words that a later session can act on. Leave the list out of everything you push. Read the list whenever you add to it, and before a deploy, which is any step that brings changes to the product's users, such as a release, or a merge into a branch that they get the product from.
+
+- Run the checks when the batch has grown large. It has when it is no small change any more, taken as one, and at 10 changes at the latest.
+- Run them before a deploy for what it carries, however small that is. When a check costs much and could hardly find anything there, ask the user whether to skip it.
+
+A change leaves the list when its check has passed on code that contains it, or when the user has skipped it.
 
 Script the check when you can. A deterministic script that reruns the comparison beats a one-time look. Keep its output where the human can see it, and leave it out of everything you push.

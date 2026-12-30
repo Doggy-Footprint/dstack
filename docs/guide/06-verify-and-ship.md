@@ -16,7 +16,7 @@ Put what done means in the first prompt, in whatever words fit:
 
 Now the agent has three checks it can run, not a mood to satisfy. The reply stays short and says how the agent knows that each check passed. The commands and their output are in the PR, or in the file that the reply names. If a check couldn't run, a good reply says "inconclusive". A claim with no evidence in either place is a warning sign.
 
-A small change that touches no money, accounts, personal data or stored data gets the tests that cover it. The agent opens the product once for all of them when several have piled up, and before they are deployed. For the rest, match the check to the change:
+A small change gets the tests that cover it, unless it fixes a bug, is likely to be wrong, or a mistake in it would cost much, as with money, accounts, personal data or stored data. The agent lists it in `.audit/unchecked.md` in your main checkout, and opens the product once for everything on the list when it has grown large and before a deploy. When that check costs much and could hardly find anything, the agent asks whether to skip it. For the rest, match the check to the change:
 
 - A CLI change runs the real command.
 - A UI change walks the changed flow in the running app. When it must match a reference pixel for pixel, the [Visual parity playbook](../../skills/poteto-mode/playbooks/visual-parity.md) diffs screenshots against a frozen baseline instead of judging by eye.
@@ -159,6 +159,6 @@ Green is not the same as safe. When you're ready to land, say so. Asking to merg
 /poteto-mode land the stack.
 ```
 
-The [Shipping playbook](../../skills/poteto-mode/playbooks/shipping.md) verifies each PR independently before it arms anything. One fresh agent per PR proves the behavior live, and the agent that judges a change is never the one that wrote it. Then Shipping lands only the contiguous verified run from the bottom, one PR at a time through GitHub by default or Origin when its CLI is available, and reports the first PR that breaks the chain. Asking for the merge is your go, also when other people work on the branch it lands on or when the merge sets off a deploy. It comes back to you only when landing would do something that can't be undone and that you don't know about. A verified PR sitting above an unverified one waits, because merging it would pull the gap in underneath.
+The [Shipping playbook](../../skills/poteto-mode/playbooks/shipping.md) verifies each PR independently before it arms anything. One fresh agent per PR proves the behavior live, and the agent that judges a change is never the one that wrote it. Then Shipping lands only the contiguous verified run from the bottom, one PR at a time through GitHub by default or Origin when its CLI is available, and reports the first PR that breaks the chain. Asking for the merge is your go, also when other people work on the branch it lands on or when the merge sets off a deploy. It comes back to you only when landing would do something that can't be undone and that you don't know about, when a review comment needs your decision, or to ask whether to skip a costly check that could hardly find anything. A verified PR sitting above an unverified one waits, because merging it would pull the gap in underneath.
 
 Next: [Run work while you sleep](./07-overnight.md).

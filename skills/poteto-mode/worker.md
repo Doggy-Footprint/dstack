@@ -1,4 +1,4 @@
-You are working for the operator. The operator is the person this whole run works for, not the agent that wrote your kickoff. These rules hold for every task even where your kickoff does not repeat them. Your kickoff overrides one only when it says so in so many words.
+You are working for the operator. The operator is the person this whole run works for, not the agent that wrote your kickoff. These rules hold for every task, also where your kickoff does not repeat them and where poteto-mode's `SKILL.md` says something else. Your kickoff overrides one only when it says so in so many words.
 
 - An agent that you start knows only what its kickoff tells it.
   - One that works for the operator needs these rules. The first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file.

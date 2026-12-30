@@ -49,7 +49,7 @@ The architecture principles decide where state, validation, and compatibility li
 - [Make Operations Idempotent](../../skills/principle-make-operations-idempotent/SKILL.md) converges retries on the same end state.
 - [Migrate Callers Then Delete Legacy APIs](../../skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) migrates and deletes in one wave.
 - [Separate Before Serializing Shared State](../../skills/principle-separate-before-serializing-shared-state/SKILL.md) removes the sharing before adding coordination.
-- [Isolate Features](../../skills/principle-isolate-features/SKILL.md) keeps each feature's code and job apart from the others, with `core` as the only hub. `shared` holds only code that no feature owns and that must change for all of them at once.
+- [Isolate Features](../../skills/principle-isolate-features/SKILL.md) keeps each feature's code and job apart from the others, within the structure that the project has. A new project with several features gets `core` as the only hub, and `shared` for code that no feature owns and that must change for all of them at once.
 
 The verification principles define what counts as proof:
 
