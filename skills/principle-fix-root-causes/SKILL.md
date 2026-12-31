@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.
 
-- Reproduce first. If you cannot, work from the evidence that the real failure left, never from the code alone. Ask "why" until the answer is a wrong decision in the code. When stuck, instrument and read the actual state.
+- Reproduce first. If you cannot, use the evidence from the real failure, never the code alone. Ask "why" until the answer is a wrong decision in the code. When stuck, instrument and read the actual state.
 - Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, a check there hides the bug, so find what produced it. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.
 - Fix the pattern, not the instance. Look for the same fault everywhere else, fix it where it reproduces, and only report it where it does not.
 - If the deciding fact took a deep dig, propose the cheap, always-on signal that would have shown it at first look.
