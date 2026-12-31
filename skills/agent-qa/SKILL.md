@@ -95,7 +95,7 @@ Actually run each case and keep evidence for it: the commands run and their outp
 
 - **Order**: run every everyday flow once before the first risk case, then the risks in damage order. In a bug hunt, run the cases for one risk before you write those for the next, because what you find changes what is worth trying.
 - **Path**: run through the path a user uses (UI, CLI, API). Go to a lower layer only when that path cannot create the condition, and say so in the evidence. An existing test's result counts as evidence only when that test contains the case's steps and expected result as written.
-- **Can the check fail?** A check that cannot fail also passes on a broken product. Skip the action or change the input so that the expected result does not hold, then see that the same check fails. Example: check the order without changing the sort. This is mandatory for cases under data loss or permission leak risks, and optional for the rest. If the check does not fail, fix the observation method. If you cannot fix it, the verdict is Inconclusive. When the call verifies a bug fix, also keep the failure on the pre-fix build as evidence. If an earlier report already holds it, point to that report.
+- **Can the check fail?** A check that cannot fail also passes on a broken product. Skip the action or change the input so that the expected result does not hold, then see that the same check fails. Example: check the order without changing the sort. This is mandatory for cases under data loss or permission leak risks, and optional for the rest. If the check does not fail, fix the observation method. If you cannot fix it, the verdict is Inconclusive. When the call verifies the fix of a bug that can be reproduced, also keep the failure on the pre-fix build as evidence, or point to the earlier report that holds it.
 - **No way to observe**: look for a lower layer where the result can be measured. Example: for audio pitch, analyze the frequency of the output audio data. If you find none, the case is Not run. Do not turn it into a checklist for a person to check instead.
 
 ### Test environment
@@ -104,7 +104,7 @@ A case may break or use up only what was made for the test. The user's data, the
 
 - Use a test-only place (emulator, temporary folder, test database) and data created for the test.
 - When a case can use up something, such as disk, memory, CPU, processes, network or a paid quota, give it a small share of its own: a small disk image, a container with limits, `ulimit`, a local stand-in for the service. Check that the cap holds right before the run. Stop everything the case started before you remove the cap.
-- A limit from the user stops a case that touches what the limit protects, however little, but not a case that stays within what was made for the test. When the limit is about testing itself, or you cannot tell what it protects, follow its words.
+- A limit from the user stops a case only when the case touches what the limit protects, however little, outside what was made for the test. When the limit is about testing itself, or you cannot tell what it protects, follow its words.
 - When you cannot meet these rules, the case is Not run.
 - Delete what a case made as soon as its evidence is saved, because many small leftovers use up the disk too. Keep only what a later call for the same task would have to build again, such as the version from before the change, and name it in the report, so that whoever ends the task deletes it.
 
