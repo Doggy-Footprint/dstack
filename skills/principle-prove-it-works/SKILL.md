@@ -20,4 +20,4 @@ A check that waits for a batch runs once for all the changes in it. List each of
 
 A check of a change is settled when it has passed on code that contains the change, or when the user has skipped it. Then it leaves the list, and no step waits for it any more.
 
-Script the check when you can. A deterministic script that reruns the comparison beats a one-time look. Keep its output where the human can see it, and never push output saved only as evidence.
+Script the check when you can, because a rerun beats a one-time look. Keep its output where the human can see it, and never push output saved only as evidence.
