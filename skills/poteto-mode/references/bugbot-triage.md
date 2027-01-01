@@ -1,14 +1,14 @@
 # Bugbot triage
 
-Use this reference when the Babysit playbook (`../playbooks/babysit.md`) handles Bugbot or review-automation comments. The goal is not to ignore Bugbot by default. The goal is to stop treating every comment as a required code change.
+Use this reference when the Babysit playbook (`../playbooks/babysit.md`) handles review comments. The goal is not to ignore Bugbot by default. The goal is to stop treating every comment as a required code change.
 
 ## Decision rubric
 
-Classify each Bugbot thread before acting:
+Check the claim against the code first. What you can show decides the class, not how severe the comment sounds:
 
-- `fix`: The comment identifies a plausible correctness, security, privacy, data loss, auth, billing, migration, idempotency, race, or shipped-behavior issue. Fix it in the lowest owning PR, then reply with the commit SHA and resolve the thread.
-- `dismiss`: The comment matches a documented low-risk noisy pattern, and the current code/context proves the concern does not need a code change. Reply with a short reason and resolve the thread.
-- `ask`: The comment is novel, high-severity, security/privacy/data-related, or ambiguous. Ask the user instead of guessing.
+- `fix`: You confirmed a correctness, security, privacy, data loss, auth, billing, migration, idempotency, race, or shipped-behavior issue, or a broken rule of the project, and it has one clear fix. Fix it in the lowest owning PR, then reply with the commit SHA and resolve the thread. Lead your report with any security, privacy, auth, billing, or data fix, because the user has not seen that code change.
+- `dismiss`: The current code or context proves that the concern needs no code change, or it is a matter of taste that no rule of the project settles. The patterns below are the usual cases. Reply with a short reason and resolve the thread.
+- `ask`: You can neither confirm nor disprove it, or fixing it takes a decision that only the user can make, as the Autonomy section of the **poteto-mode** skill describes it. Ask the user instead of guessing.
 
 When in doubt, ask. Skipping a noisy code-quality comment is cheap; skipping a real data or security bug is not.
 
@@ -72,7 +72,7 @@ Use `candidate` for one or two examples. Use `recurring` after multiple real dis
 - Do not skip when: The only evidence is a human saying "false positive" on a high-risk issue without explanation.
 - Example signal: A file-naming rule comment whose body says the file is already compliant.
 
-## Ask by default
+## Never skip on a pattern alone
 
 Do not auto-skip these categories, even if a previous PR dismissed something similar:
 
